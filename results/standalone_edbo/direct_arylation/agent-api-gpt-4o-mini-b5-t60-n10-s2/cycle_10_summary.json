@@ -1,0 +1,16 @@
+{
+  "cycle": 10,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "KOPiv,PPh3,BuOAc,120,0.1",
+    "CsOAc,PPh3,DMAc,120,0.1",
+    "KOPiv,BrettPhos,DMAc,90,0.1",
+    "CsOAc,BrettPhos,DMAc,120,0.057",
+    "CsOPiv,X-Phos,BuOAc,120,0.1"
+  ],
+  "cycle_mean_fitness": 0.2909,
+  "cycle_max_fitness": 0.8732,
+  "overall_mean_fitness": 0.25316333333333335,
+  "overall_max_fitness": 0.8732,
+  "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, ensuring all conditions are valid and avoiding duplicates:\n\n<selection>KOPiv,PPh3,DMAc,120,0.153</selection>  \n<selection>KOPiv,BrettPhos,BuCN,120,0.153</selection>  \n<selection>KOPiv,X-Phos,DMAc,90,0.153</selection>  \n<selection>CsOAc,X-Phos,BuCN,105,0.153</selection>  \n<selection>CsOAc,X-Phos,BuOAc,105,0.057</selection>  \n<selection>KOPiv,PPh3,BuOAc,120,0.1</selection>  \n<selection>CsOAc,PPh3,DMAc,120,0.1</selection>  \n<selection>KOPiv,BrettPhos,DMAc,90,0.1</selection>  \n<selection>CsOAc,BrettPhos,DMAc,120,0.057</selection>  \n<selection>CsOPiv,X-Phos,BuOAc,120,0.1</selection>  \n\nInvalid or duplicate candidates detected: 0"
+}

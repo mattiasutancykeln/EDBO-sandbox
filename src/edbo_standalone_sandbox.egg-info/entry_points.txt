@@ -1,0 +1,2 @@
+[console_scripts]
+edbo-standalone = execute_standalone:main

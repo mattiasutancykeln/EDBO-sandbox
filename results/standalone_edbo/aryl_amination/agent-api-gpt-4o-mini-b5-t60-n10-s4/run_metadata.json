@@ -1,0 +1,11 @@
+{
+  "dataset": "aryl_amination",
+  "seed": 4,
+  "batch_size": 5,
+  "total_budget": 60,
+  "n_init": 10,
+  "backend": "api",
+  "model": "gpt-4o-mini",
+  "strict_search_space": true,
+  "candidate_pool_size": 10
+}

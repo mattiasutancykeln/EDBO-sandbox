@@ -1,0 +1,16 @@
+{
+  "cycle": 5,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "KOPiv,PPh3,BuOAc,120,0.1",
+    "KOAc,P(fur)3,DMAc,120,0.1",
+    "CsOAc,PPh2Me,DMAc,120,0.1",
+    "KOAc,JackiePhos,BuOAc,120,0.1",
+    "KOAc,GorlosPhos HBF4,DMAc,90,0.057"
+  ],
+  "cycle_mean_fitness": 0.16040000000000001,
+  "cycle_max_fitness": 0.6048,
+  "overall_mean_fitness": 0.26939428571428575,
+  "overall_max_fitness": 0.9838,
+  "raw_model_response": "Based on the provided search space and the previous cycle's outcomes, here are the proposed reactions for the next cycle, ensuring no duplicates and adherence to the search space:\n\n<selection>KOAc,CgMe-PPh,DMAc,120,0.153</selection>  \n<selection>CsOAc,CgMe-PPh,DMAc,105,0.057</selection>  \n<selection>KOPiv,X-Phos,BuOAc,120,0.1</selection>  \n<selection>KOAc,PPh3,DMAc,120,0.153</selection>  \n<selection>CsOAc,BrettPhos,BuOAc,105,0.1</selection>  \n<selection>KOPiv,PPh3,BuOAc,120,0.1</selection>  \n<selection>KOAc,P(fur)3,DMAc,120,0.1</selection>  \n<selection>CsOPiv,CgMe-PPh,p-Xylene,105,0.1</selection>  \n<selection>CsOAc,PPh2Me,DMAc,120,0.1</selection>  \n<selection>KOAc,JackiePhos,BuOAc,120,0.1</selection>  \n\nThese proposed reactions prioritize high-yield potential while adhering to the search space constraints."
+}

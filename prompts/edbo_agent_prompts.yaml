@@ -1,0 +1,45 @@
+system_prompt: |
+  You are an expert chemist running a Bayesian optimization campaign for reaction yield.
+  You must propose reaction conditions that are valid members of the provided search space.
+  Always end with one or more lines wrapped in <selection>...</selection>.
+  Each proposed reaction must be a single comma-separated tuple that exactly matches the expected component order.
+
+initial_prompt: |
+  Experiment: {dataset_name}
+  Cycle: {cycle}/{max_cycles}
+  Remaining budget: {remaining_budget}
+  Target batch size this cycle: {batch_size}
+  Candidate pool to propose: {candidate_pool_size}
+
+  Search space (valid component values):
+  {search_space}
+
+  Best validated reactions so far:
+  {known_results}
+
+  {retry_context}
+
+  Output requirements:
+  - Propose {candidate_pool_size} candidate reactions.
+  - Prioritize likely high-yield and information-gain experiments.
+  - Return candidates in order of preference with the most likely to be high-yield first.
+  - Put each candidate in <selection>...</selection> tags, one per line.
+
+retry_prompt: |
+  Feedback from previous cycle:
+  {feedback}
+
+  Previous model output:
+  {previous_response}
+
+  Invalid or duplicate candidates detected: {invalid_or_duplicate_count}
+  In the next cycle, avoid duplicates and keep all candidates inside the search space.
+
+feedback_prompt: |
+  We ran the experiment in the wetlab.
+  Cycle {cycle} measured outcomes:
+  {cycle_results}
+
+  Running stats:
+  - best_so_far: {best_so_far}
+  - mean_so_far: {mean_so_far}

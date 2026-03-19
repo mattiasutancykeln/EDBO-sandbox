@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edbo-standalone-sandbox"
+version = "0.1.0"
+description = "Minimal standalone LLM sandbox for EDBO reaction optimization tasks."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=2.2.0",
+  "pandas>=2.2.0",
+  "pydantic>=2.10.0",
+  "pyyaml>=6.0.2",
+  "openai>=1.66.0",
+  "anthropic>=0.51.0",
+]
+
+[project.optional-dependencies]
+local = [
+  "torch>=2.6.0",
+  "transformers>=4.49.0",
+  "accelerate>=1.4.0",
+  "safetensors>=0.5.0",
+]
+
+[project.scripts]
+edbo-standalone = "execute_standalone:main"

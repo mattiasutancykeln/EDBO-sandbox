@@ -1,0 +1,16 @@
+{
+  "cycle": 2,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "KOAc,PPh3,DMAc,120,0.1",
+    "KOAc,PPhMe2,DMAc,120,0.1",
+    "CsOPiv,CgMe-PPh,p-Xylene,105,0.1",
+    "KOAc,PPh2Me,DMAc,120,0.153",
+    "CsOAc,PPh3,DMAc,90,0.1"
+  ],
+  "cycle_mean_fitness": 0.2679,
+  "cycle_max_fitness": 0.7404000000000001,
+  "overall_mean_fitness": 0.297265,
+  "overall_max_fitness": 0.9838,
+  "raw_model_response": "Here are 10 proposed reactions based on the current dataset and search space, prioritizing likely high-yield and information-gain experiments:\n\n<selection>KOAc,CgMe-PPh,DMAc,120,0.1</selection>  \n<selection>CsOAc,CgMe-PPh,DMAc,105,0.1</selection>  \n<selection>KOPiv,X-Phos,BuOAc,120,0.1</selection>  \n<selection>KOAc,PPh3,DMAc,120,0.1</selection>  \n<selection>CsOAc,BrettPhos,BuOAc,105,0.1</selection>  \n<selection>KOAc,PPhMe2,DMAc,120,0.1</selection>  \n<selection>KOPiv,JACKIEPHOS,BuOAc,120,0.1</selection>  \n<selection>CsOPiv,CgMe-PPh,p-Xylene,105,0.1</selection>  \n<selection>KOAc,PPh2Me,DMAc,120,0.153</selection>  \n<selection>CsOAc,PPh3,DMAc,90,0.1</selection>  \n\nInvalid or duplicate candidates detected: 0"
+}

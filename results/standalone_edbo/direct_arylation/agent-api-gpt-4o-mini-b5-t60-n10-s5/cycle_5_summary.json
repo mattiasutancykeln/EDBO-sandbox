@@ -1,0 +1,16 @@
+{
+  "cycle": 5,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "KOAc,PPh3,BuCN,120,0.1",
+    "CsOAc,BrettPhos,BuCN,90,0.1",
+    "KOAc,PPh3,p-Xylene,105,0.057",
+    "KOPiv,tBPh-CPhos,BuOAc,120,0.1",
+    "CsOAc,GorlosPhos HBF4,DMAc,120,0.1"
+  ],
+  "cycle_mean_fitness": 0.17760000000000004,
+  "cycle_max_fitness": 0.48210000000000003,
+  "overall_mean_fitness": 0.2144171428571429,
+  "overall_max_fitness": 0.8732,
+  "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, focusing on potentially high-yield conditions while ensuring no duplicates and adhering to valid parameters:\n\n<selection>KOPiv,PPh3,DMAc,120,0.1</selection>  \n<selection>CsOAc,PPh3,DMAc,120,0.1</selection>  \n<selection>CsOAc,X-Phos,BuCN,120,0.1</selection>  \n<selection>KOPiv,JackiePhos,BuCN,120,0.1</selection>  \n<selection>KOAc,PPh3,BuCN,120,0.1</selection>  \n<selection>CsOAc,BrettPhos,BuCN,90,0.1</selection>  \n<selection>CsOAc,PPh2Me,DMAc,120,0.057</selection>  \n<selection>KOAc,PPh3,p-Xylene,105,0.057</selection>  \n<selection>KOPiv,tBPh-CPhos,BuOAc,120,0.1</selection>  \n<selection>CsOAc,GorlosPhos HBF4,DMAc,120,0.1</selection>  \n\nThese candidates aim to explore diverse conditions while seeking to optimize the reaction yields based on previous performance data."
+}

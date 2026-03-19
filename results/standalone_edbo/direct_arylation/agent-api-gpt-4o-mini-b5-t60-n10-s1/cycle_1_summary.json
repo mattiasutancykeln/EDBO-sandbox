@@ -1,0 +1,16 @@
+{
+  "cycle": 1,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "KOAc,CgMe-PPh,DMAc,120,0.1",
+    "KOAc,BrettPhos,BuOAc,120,0.1",
+    "CsOAc,CgMe-PPh,DMAc,105,0.1",
+    "KOPiv,X-Phos,BuOAc,120,0.1",
+    "KOAc,PPh2Me,DMAc,120,0.1"
+  ],
+  "cycle_mean_fitness": 0.53866,
+  "cycle_max_fitness": 0.8325,
+  "overall_mean_fitness": 0.30705333333333334,
+  "overall_max_fitness": 0.9838,
+  "raw_model_response": "Here are 10 proposed reactions based on the current dataset and search space:\n\n<selection>KOAc,CgMe-PPh,DMAc,120,0.1</selection>  \n<selection>KOAc,BrettPhos,BuOAc,120,0.1</selection>  \n<selection>CsOAc,CgMe-PPh,DMAc,105,0.1</selection>  \n<selection>KOPiv,X-Phos,BuOAc,120,0.1</selection>  \n<selection>KOAc,PPh2Me,DMAc,120,0.1</selection>  \n<selection>CsOAc,PPh3,p-Xylene,90,0.1</selection>  \n<selection>CsOPiv,BrettPhos,BuOAc,105,0.1</selection>  \n<selection>KOAc,PPhMe2,BuCN,120,0.1</selection>  \n<selection>CsOAc,PPh3,DMAc,90,0.1</selection>  \n<selection>CsOPiv,CgMe-PPh,p-Xylene,105,0.1</selection>  "
+}

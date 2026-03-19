@@ -1,0 +1,16 @@
+{
+  "cycle": 3,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "KOPiv,JackiePhos,BuOAc,120,0.1",
+    "KOPiv,BrettPhos,DMAc,105,0.1",
+    "CsOAc,BrettPhos,DMAc,120,0.1",
+    "CsOPiv,P(fur)3,BuOAc,90,0.153",
+    "CsOAc,BrettPhos,DMAc,90,0.1"
+  ],
+  "cycle_mean_fitness": 0.0815,
+  "cycle_max_fitness": 0.2564,
+  "overall_mean_fitness": 0.254112,
+  "overall_max_fitness": 0.9838,
+  "raw_model_response": "Here are the proposed reactions for the next cycle, adhering to the search space and prioritizing high-yield potential:\n\n<selection>KOAc,CgMe-PPh,DMAc,120,0.1</selection>  \n<selection>CsOAc,CgMe-PPh,DMAc,105,0.1</selection>  \n<selection>KOPiv,X-Phos,BuOAc,120,0.1</selection>  \n<selection>KOAc,PPh3,DMAc,120,0.1</selection>  \n<selection>CsOAc,BrettPhos,BuOAc,105,0.1</selection>  \n<selection>KOAc,PPh2Me,DMAc,120,0.153</selection>  \n<selection>KOAc,PPhMe2,DMAc,120,0.1</selection>  \n<selection>CsOPiv,CgMe-PPh,p-Xylene,105,0.1</selection>  \n<selection>KOPiv,JackiePhos,BuOAc,120,0.1</selection>  \n<selection>CsOAc,PPh3,DMAc,90,0.1</selection>  \n\nInvalid or duplicate candidates detected: 0"
+}

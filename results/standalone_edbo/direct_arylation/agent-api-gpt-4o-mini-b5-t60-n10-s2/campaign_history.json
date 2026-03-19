@@ -1,0 +1,162 @@
+[
+  {
+    "cycle": 1,
+    "n_selected_this_cycle": 5,
+    "selected_values": [
+      "CsOAc,X-Phos,DMAc,120,0.1",
+      "CsOAc,PPh3,BuCN,105,0.1",
+      "KOPiv,BrettPhos,BuOAc,120,0.1",
+      "KOAc,PPh3,BuCN,105,0.1",
+      "CsOAc,PPhMe2,DMAc,90,0.057"
+    ],
+    "cycle_mean_fitness": 0.27488,
+    "cycle_max_fitness": 0.8481000000000001,
+    "overall_mean_fitness": 0.33271333333333336,
+    "overall_max_fitness": 0.8481000000000001,
+    "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, prioritizing likely high-yield and information-gain experiments:\n\n<selection>CsOAc,X-Phos,DMAc,120,0.1</selection>  \n<selection>CsOAc,PPh3,BuCN,105,0.1</selection>  \n<selection>KOPiv,BrettPhos,BuOAc,120,0.1</selection>  \n<selection>KOAc,PPh3,BuCN,105,0.1</selection>  \n<selection>CsOAc,PPhMe2,DMAc,90,0.057</selection>  \n<selection>KOPiv,GorlosPhos HBF4,p-Xylene,120,0.1</selection>  \n<selection>CsOPiv,X-Phos,BuOAc,120,0.1</selection>  \n<selection>KOPiv,PPh3,p-Xylene,105,0.1</selection>  \n<selection>KOAc,X-Phos,DMAc,90,0.1</selection>  \n<selection>CsOAc,PPh2Me,BuCN,120,0.153</selection>  "
+  },
+  {
+    "cycle": 2,
+    "n_selected_this_cycle": 5,
+    "selected_values": [
+      "CsOAc,PPh3,BuOAc,105,0.057",
+      "KOPiv,GorlosPhos HBF4,BuOAc,120,0.1",
+      "KOPiv,PPh3,p-Xylene,105,0.1",
+      "CsOPiv,X-Phos,DMAc,120,0.1",
+      "KOAc,PPh3,DMAc,90,0.153"
+    ],
+    "cycle_mean_fitness": 0.19878,
+    "cycle_max_fitness": 0.4815,
+    "overall_mean_fitness": 0.29923,
+    "overall_max_fitness": 0.8481000000000001,
+    "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, prioritizing likely high-yield and information-gain experiments:\n\n<selection>CsOAc,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOPiv,PPh3,DMAc,120,0.153</selection>  \n<selection>CsOAc,X-Phos,BuCN,105,0.153</selection>  \n<selection>CsOAc,PPh3,BuOAc,105,0.057</selection>  \n<selection>KOPiv,GorlosPhos HBF4,BuOAc,120,0.1</selection>  \n<selection>KOAc,CgMe-PPh,p-Xylene,105,0.1</selection>  \n<selection>KOPiv,PPh3,p-Xylene,105,0.1</selection>  \n<selection>CsOPiv,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOAc,PPh3,DMAc,90,0.153</selection>  \n<selection>CsOAc,PPh2Me,BuCN,120,0.1</selection>  \n\nInvalid or duplicate candidates detected: 0"
+  },
+  {
+    "cycle": 3,
+    "n_selected_this_cycle": 5,
+    "selected_values": [
+      "CsOAc,PPh2Me,BuCN,120,0.1",
+      "CsOAc,PPhtBu2,DMAc,90,0.153",
+      "KOPiv,X-Phos,p-Xylene,90,0.1",
+      "KOPiv,PPhMe2,p-Xylene,120,0.057",
+      "KOPiv,BrettPhos,BuCN,120,0.153"
+    ],
+    "cycle_mean_fitness": 0.16962,
+    "cycle_max_fitness": 0.5848,
+    "overall_mean_fitness": 0.27330799999999994,
+    "overall_max_fitness": 0.8481000000000001,
+    "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, prioritizing likely high-yield and information-gain experiments:\n\n<selection>CsOAc,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOPiv,PPh3,DMAc,120,0.153</selection>  \n<selection>CsOAc,X-Phos,BuCN,105,0.153</selection>  \n<selection>KOPiv,GorlosPhos HBF4,BuOAc,120,0.1</selection>  \n<selection>KOAc,CgMe-PPh,p-Xylene,105,0.1</selection>  \n<selection>CsOPiv,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOPiv,PPh3,p-Xylene,105,0.1</selection>  \n<selection>KOAc,PPh3,DMAc,90,0.153</selection>  \n<selection>CsOAc,PPh3,BuOAc,105,0.057</selection>  \n<selection>CsOAc,PPh2Me,BuCN,120,0.1</selection>  \n\nInvalid or duplicate candidates detected: 0"
+  },
+  {
+    "cycle": 4,
+    "n_selected_this_cycle": 5,
+    "selected_values": [
+      "CsOAc,GorlosPhos HBF4,DMAc,105,0.057",
+      "CsOAc,PPhtBu2,BuCN,105,0.1",
+      "KOAc,GorlosPhos HBF4,BuOAc,90,0.057",
+      "CsOAc,P(fur)3,DMAc,105,0.1",
+      "CsOAc,X-Phos,p-Xylene,105,0.153"
+    ],
+    "cycle_mean_fitness": 0.27518000000000004,
+    "cycle_max_fitness": 0.7663,
+    "overall_mean_fitness": 0.27362,
+    "overall_max_fitness": 0.8481000000000001,
+    "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, prioritizing likely high-yield and information-gain experiments while ensuring no duplicates:\n\n<selection>CsOAc,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOPiv,PPh3,DMAc,120,0.153</selection>  \n<selection>CsOAc,X-Phos,BuCN,105,0.153</selection>  \n<selection>KOPiv,GorlosPhos HBF4,BuOAc,120,0.1</selection>  \n<selection>KOAc,CgMe-PPh,p-Xylene,105,0.1</selection>  \n<selection>CsOPiv,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOAc,PPh3,DMAc,90,0.153</selection>  \n<selection>KOPiv,PPh3,p-Xylene,105,0.1</selection>  \n<selection>CsOAc,PPh3,BuOAc,105,0.057</selection>  \n<selection>CsOAc,PPh2Me,BuCN,120,0.1</selection>  \n\nInvalid or duplicate candidates detected: 0"
+  },
+  {
+    "cycle": 5,
+    "n_selected_this_cycle": 5,
+    "selected_values": [
+      "CsOAc,JackiePhos,BuCN,120,0.1",
+      "CsOAc,PPh2Me,BuOAc,105,0.153",
+      "KOPiv,JackiePhos,BuCN,105,0.1",
+      "KOAc,PPhMe2,BuOAc,90,0.1",
+      "CsOPiv,GorlosPhos HBF4,DMAc,105,0.057"
+    ],
+    "cycle_mean_fitness": 0.12869999999999998,
+    "cycle_max_fitness": 0.2403,
+    "overall_mean_fitness": 0.25291714285714284,
+    "overall_max_fitness": 0.8481000000000001,
+    "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, ensuring that there are no duplicates and all conditions are valid:\n\n<selection>CsOAc,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOPiv,PPh3,DMAc,120,0.153</selection>  \n<selection>CsOAc,X-Phos,BuCN,105,0.153</selection>  \n<selection>KOPiv,GorlosPhos HBF4,BuOAc,120,0.1</selection>  \n<selection>KOAc,CgMe-PPh,p-Xylene,105,0.1</selection>  \n<selection>CsOPiv,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOAc,PPh3,DMAc,90,0.153</selection>  \n<selection>KOPiv,PPh3,p-Xylene,105,0.1</selection>  \n<selection>CsOAc,PPh3,BuOAc,105,0.057</selection>  \n<selection>CsOAc,JackiePhos,BuCN,120,0.1</selection>  \n\nInvalid or duplicate candidates detected: 0"
+  },
+  {
+    "cycle": 6,
+    "n_selected_this_cycle": 5,
+    "selected_values": [
+      "KOPiv,X-Phos,DMAc,90,0.153",
+      "CsOAc,GorlosPhos HBF4,p-Xylene,90,0.057",
+      "KOPiv,PPh2Me,DMAc,120,0.057",
+      "CsOPiv,P(fur)3,DMAc,120,0.057",
+      "KOAc,PPhMe2,DMAc,90,0.153"
+    ],
+    "cycle_mean_fitness": 0.28112,
+    "cycle_max_fitness": 0.6068,
+    "overall_mean_fitness": 0.2564425,
+    "overall_max_fitness": 0.8481000000000001,
+    "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, ensuring that there are no duplicates and all conditions are valid:\n\n<selection>CsOAc,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOPiv,PPh3,DMAc,120,0.153</selection>  \n<selection>CsOAc,X-Phos,BuCN,105,0.153</selection>  \n<selection>KOPiv,GorlosPhos HBF4,BuOAc,120,0.1</selection>  \n<selection>KOAc,CgMe-PPh,p-Xylene,105,0.1</selection>  \n<selection>CsOPiv,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOPiv,PPh3,p-Xylene,105,0.1</selection>  \n<selection>CsOAc,PPh3,BuOAc,105,0.057</selection>  \n<selection>KOPiv,BrettPhos,BuCN,120,0.153</selection>  \n<selection>KOPiv,X-Phos,DMAc,90,0.153</selection>  \n\nInvalid or duplicate candidates detected: 0"
+  },
+  {
+    "cycle": 7,
+    "n_selected_this_cycle": 5,
+    "selected_values": [
+      "KOPiv,JackiePhos,DMAc,105,0.057",
+      "CsOPiv,X-Phos,p-Xylene,90,0.057",
+      "KOPiv,P(fur)3,BuCN,120,0.153",
+      "CsOPiv,PPh2Me,BuOAc,90,0.153",
+      "KOAc,P(fur)3,DMAc,90,0.153"
+    ],
+    "cycle_mean_fitness": 0.30457999999999996,
+    "cycle_max_fitness": 0.5407,
+    "overall_mean_fitness": 0.2617911111111111,
+    "overall_max_fitness": 0.8481000000000001,
+    "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, avoiding duplicates and ensuring all conditions are valid:\n\n<selection>CsOAc,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOPiv,PPh3,DMAc,120,0.153</selection>  \n<selection>CsOAc,X-Phos,BuCN,105,0.153</selection>  \n<selection>KOPiv,GorlosPhos HBF4,BuOAc,120,0.1</selection>  \n<selection>CsOAc,X-Phos,BuOAc,105,0.057</selection>  \n<selection>KOPiv,X-Phos,DMAc,90,0.153</selection>  \n<selection>KOPiv,BrettPhos,BuCN,120,0.153</selection>  \n<selection>CsOPiv,P(fur)3,DMAc,120,0.057</selection>  \n<selection>CsOAc,PPh3,BuOAc,105,0.057</selection>  \n<selection>KOPiv,PPh2Me,DMAc,120,0.057</selection>  \n\nInvalid or duplicate candidates detected: 0"
+  },
+  {
+    "cycle": 8,
+    "n_selected_this_cycle": 5,
+    "selected_values": [
+      "KOAc,PPh2Me,BuOAc,120,0.153",
+      "KOPiv,BrettPhos,p-Xylene,120,0.057",
+      "KOPiv,PPhtBu2,DMAc,105,0.153",
+      "KOAc,BrettPhos,BuOAc,105,0.1",
+      "CsOAc,tBPh-CPhos,DMAc,90,0.057"
+    ],
+    "cycle_mean_fitness": 0.18264,
+    "cycle_max_fitness": 0.4305,
+    "overall_mean_fitness": 0.253876,
+    "overall_max_fitness": 0.8481000000000001,
+    "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, ensuring all conditions are valid and avoiding duplicates:\n\n<selection>KOPiv,PPh3,DMAc,120,0.153</selection>  \n<selection>CsOAc,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOPiv,X-Phos,DMAc,90,0.153</selection>  \n<selection>KOPiv,BrettPhos,BuCN,120,0.153</selection>  \n<selection>CsOAc,X-Phos,BuCN,105,0.153</selection>  \n<selection>CsOAc,X-Phos,BuOAc,105,0.057</selection>  \n<selection>CsOAc,PPh3,BuOAc,105,0.057</selection>  \n<selection>KOPiv,GorlosPhos HBF4,BuOAc,120,0.1</selection>  \n<selection>CsOPiv,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOPiv,PPh2Me,DMAc,120,0.057</selection>  \n\nInvalid or duplicate candidates detected: 0"
+  },
+  {
+    "cycle": 9,
+    "n_selected_this_cycle": 5,
+    "selected_values": [
+      "CsOAc,PPhMe2,BuOAc,105,0.1",
+      "KOAc,BrettPhos,BuOAc,120,0.057",
+      "CsOAc,PPh3,DMAc,90,0.057",
+      "KOPiv,PPh2Me,BuCN,90,0.1",
+      "CsOAc,BrettPhos,p-Xylene,105,0.1"
+    ],
+    "cycle_mean_fitness": 0.2083,
+    "cycle_max_fitness": 0.4003,
+    "overall_mean_fitness": 0.24973272727272725,
+    "overall_max_fitness": 0.8481000000000001,
+    "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, ensuring all conditions are valid and avoiding duplicates:\n\n<selection>CsOAc,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOPiv,PPh3,DMAc,120,0.153</selection>  \n<selection>KOPiv,BrettPhos,BuCN,120,0.153</selection>  \n<selection>CsOAc,X-Phos,BuCN,105,0.153</selection>  \n<selection>KOPiv,X-Phos,DMAc,90,0.153</selection>  \n<selection>CsOAc,X-Phos,BuOAc,105,0.057</selection>  \n<selection>KOPiv,PPh2Me,DMAc,120,0.057</selection>  \n<selection>CsOAc,PPh3,BuOAc,105,0.057</selection>  \n<selection>KOPiv,GorlosPhos HBF4,BuOAc,120,0.1</selection>  \n<selection>CsOPiv,X-Phos,DMAc,120,0.1</selection>  \n\nInvalid or duplicate candidates detected: 0"
+  },
+  {
+    "cycle": 10,
+    "n_selected_this_cycle": 5,
+    "selected_values": [
+      "KOPiv,PPh3,BuOAc,120,0.1",
+      "CsOAc,PPh3,DMAc,120,0.1",
+      "KOPiv,BrettPhos,DMAc,90,0.1",
+      "CsOAc,BrettPhos,DMAc,120,0.057",
+      "CsOPiv,X-Phos,BuOAc,120,0.1"
+    ],
+    "cycle_mean_fitness": 0.2909,
+    "cycle_max_fitness": 0.8732,
+    "overall_mean_fitness": 0.25316333333333335,
+    "overall_max_fitness": 0.8732,
+    "raw_model_response": "Here are 10 proposed candidate reactions based on the provided search space, ensuring all conditions are valid and avoiding duplicates:\n\n<selection>KOPiv,PPh3,DMAc,120,0.153</selection>  \n<selection>KOPiv,BrettPhos,BuCN,120,0.153</selection>  \n<selection>KOPiv,X-Phos,DMAc,90,0.153</selection>  \n<selection>CsOAc,X-Phos,BuCN,105,0.153</selection>  \n<selection>CsOAc,X-Phos,BuOAc,105,0.057</selection>  \n<selection>KOPiv,PPh3,BuOAc,120,0.1</selection>  \n<selection>CsOAc,PPh3,DMAc,120,0.1</selection>  \n<selection>KOPiv,BrettPhos,DMAc,90,0.1</selection>  \n<selection>CsOAc,BrettPhos,DMAc,120,0.057</selection>  \n<selection>CsOPiv,X-Phos,BuOAc,120,0.1</selection>  \n\nInvalid or duplicate candidates detected: 0"
+  }
+]

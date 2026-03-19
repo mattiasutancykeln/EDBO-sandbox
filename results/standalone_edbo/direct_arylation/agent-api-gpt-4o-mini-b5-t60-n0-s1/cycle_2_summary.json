@@ -1,0 +1,16 @@
+{
+  "cycle": 2,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "KOAc,GorlosPhos HBF4,p-Xylene,90,0.057",
+    "KOPiv,PPh2Me,BuCN,120,0.1",
+    "CsOAc,PPhtBu2,BuOAc,90,0.153",
+    "KOAc,CgMe-PPh,DMAc,105,0.1",
+    "KOPiv,tBPh-CPhos,p-Xylene,120,0.057"
+  ],
+  "cycle_mean_fitness": 0.1972,
+  "cycle_max_fitness": 0.8038,
+  "overall_mean_fitness": 0.28553999999999996,
+  "overall_max_fitness": 0.8038,
+  "raw_model_response": "Here are 10 proposed reaction conditions for the direct arylation experiment, ordered by preference for likely high-yield and information gain:\n\n<selection>CsOAc, BrettPhos, BuCN, 120, 0.1</selection>  \n<selection>KOAc, X-Phos, DMAc, 105, 0.057</selection>  \n<selection>KOPiv, PPh3, p-Xylene, 90, 0.1</selection>  \n<selection>CsOPiv, P(fur)3, BuOAc, 120, 0.153</selection>  \n<selection>CsOAc, JackiePhos, DMAc, 105, 0.1</selection>  \n<selection>KOAc, GorlosPhos HBF4, p-Xylene, 90, 0.057</selection>  \n<selection>KOPiv, PPh2Me, BuCN, 120, 0.1</selection>  \n<selection>CsOAc, PPhtBu2, BuOAc, 90, 0.153</selection>  \n<selection>KOAc, CgMe-PPh, DMAc, 105, 0.1</selection>  \n<selection>KOPiv, tBPh-CPhos, p-Xylene, 120, 0.057</selection>  \n\nAll candidates are valid and within the specified search space."
+}

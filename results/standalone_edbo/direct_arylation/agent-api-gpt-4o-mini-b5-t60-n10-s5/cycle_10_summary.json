@@ -1,0 +1,16 @@
+{
+  "cycle": 10,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "CsOAc,PPh3,p-Xylene,120,0.1",
+    "KOPiv,PPhMe2,DMAc,90,0.1",
+    "CsOAc,PPhtBu2,p-Xylene,120,0.153",
+    "CsOAc,JackiePhos,DMAc,120,0.057",
+    "KOAc,PPhMe2,p-Xylene,120,0.057"
+  ],
+  "cycle_mean_fitness": 0.19624000000000003,
+  "cycle_max_fitness": 0.8148000000000001,
+  "overall_mean_fitness": 0.22556000000000004,
+  "overall_max_fitness": 0.8976000000000001,
+  "raw_model_response": "Based on the provided search space and previous outcomes, here are ten proposed reaction conditions, focusing on avoiding duplicates and emphasizing likely high-yield combinations:\n\n<selection>KOPiv,CgMe-PPh,DMAc,105,0.1</selection>  \n<selection>KOPiv,PPh3,DMAc,120,0.1</selection>  \n<selection>CsOAc,PPh3,DMAc,120,0.1</selection>  \n<selection>CsOAc,X-Phos,BuCN,120,0.1</selection>  \n<selection>KOPiv,JackiePhos,DMAc,120,0.1</selection>  \n<selection>CsOAc,BrettPhos,BuCN,120,0.1</selection>  \n<selection>KOPiv,X-Phos,DMAc,120,0.1</selection>  \n<selection>KOAc,PPh3,DMAc,120,0.1</selection>  \n<selection>CsOAc,PPh3,p-Xylene,120,0.1</selection>  \n<selection>KOPiv,PPhMe2,DMAc,90,0.1</selection>  \n\nThis set prioritizes a mix of high-yield conditions along with some explorative combinations while staying within the defined search space."
+}

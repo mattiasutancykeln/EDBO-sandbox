@@ -1,0 +1,48 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class LLMConfig:
+    backend: str       # "api" | "local"
+    model: str         # model name/id; provider is inferred from the name
+    temperature: float
+    max_tokens: int
+    local_files_only: bool = False
+    trust_remote_code: bool = False
+
+
+@dataclass(frozen=True)
+class RunConfig:
+    dataset: str
+    batch_size: int
+    total_budget: int
+    n_init: int
+    seed: int
+    strict_search_space: bool
+    candidate_multiplier: int
+    output_dir: Path
+    prompt_file: Path
+    data_dir: Path
+    llm: LLMConfig
+    verbose: bool = False
+
+    @property
+    def candidate_pool_size(self) -> int:
+        return max(self.batch_size, self.batch_size * self.candidate_multiplier)
+
+    def validate(self) -> None:
+        if self.batch_size <= 0:
+            raise ValueError("batch_size must be > 0")
+        if self.total_budget <= 0:
+            raise ValueError("total_budget must be > 0")
+        if self.total_budget < self.batch_size:
+            raise ValueError("total_budget must be >= batch_size")
+        if self.n_init < 0:
+            raise ValueError("n_init must be >= 0")
+        if self.n_init >= self.total_budget:
+            raise ValueError("n_init must be smaller than total_budget")
+        if self.candidate_multiplier <= 0:
+            raise ValueError("candidate_multiplier must be > 0")
