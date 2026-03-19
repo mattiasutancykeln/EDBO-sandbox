@@ -1,0 +1,16 @@
+{
+  "cycle": 4,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "KOAc,JackiePhos,DMAc,120,0.1",
+    "KOAc,JackiePhos,DMAc,105,0.1",
+    "CsOAc,X-Phos,BuCN,120,0.057",
+    "KOPiv,X-Phos,BuOAc,120,0.153",
+    "CsOPiv,X-Phos,BuCN,120,0.1"
+  ],
+  "cycle_mean_fitness": 0.6625400000000001,
+  "cycle_max_fitness": 0.7522,
+  "overall_mean_fitness": 0.43651000000000006,
+  "overall_max_fitness": 0.8914,
+  "raw_model_response": "Based on the previously validated reactions and the search space provided, here are 10 proposed candidate reactions for the next cycle, ordered by preference:\n\n<selection>KOAc,JackiePhos,DMAc,120,0.1</selection>  \n<selection>KOAc,JackiePhos,DMAc,105,0.1</selection>  \n<selection>CsOAc,X-Phos,BuCN,120,0.057</selection>  \n<selection>KOPiv,X-Phos,BuOAc,120,0.153</selection>  \n<selection>CsOAc,X-Phos,BuCN,120,0.1</selection>  \n<selection>CsOPiv,X-Phos,BuCN,120,0.1</selection>  \n<selection>KOAc,GorlosPhos HBF4,DMAc,120,0.1</selection>  \n<selection>CsOAc,BrettPhos,BuOAc,120,0.057</selection>  \n<selection>KOPiv,GorlosPhos HBF4,DMAc,120,0.057</selection>  \n<selection>CsOPiv,BrettPhos,DMAc,120,0.1</selection>  \n\nThese selections include a range of combinations that are likely to yield good results based on previous experiments, focusing on varying the base, ligand, solvent, temperature, and concentration."
+}

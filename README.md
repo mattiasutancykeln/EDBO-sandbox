@@ -1,7 +1,7 @@
-# EDBO Sandbox (Minimal Repo Notes)
+# EDBO Sandbox
+Quick minimal implementation of our agent benchmarking module without any excess code. I also had CODEX runsome analysis on human expert decision patterns and implement a minimal, crude Decision tree (70 % test-accuracy on a 80/20 train-test split) that could be used to predict human-likeness 	¯\_( ͡° ͜ʖ ͡°)_/¯
 
-This repo is a small working sandbox for EDBO runs and analysis.  
-No grand framework, just scripts that run.
+Finally, I ran a quick information leakage test on gpt-4o, -5.2 and sonnet 4.6. They all appear to be familliar with the EDBO paper and the task but struggle to at least one-shot the best candidates from memory. 
 
 ## Setup (uv + env)
 
@@ -15,7 +15,7 @@ Set only the keys you need for the models you call:
 - `ANTHROPIC_API_KEY` for Claude models (for example `claude-sonnet-4-6`)
 - `LAMBDA_API_KEY` for Lambda-hosted open models (for example Qwen/DeepSeek)
 
-Optional local-model stack:
+Optional local-model stack (directly based on the local-model api from our paper but I have not had the ability to test it in this implementation):
 
 ```bash
 uv sync --extra local
@@ -25,10 +25,9 @@ uv sync --extra local
 
 - Run standalone EDBO agent:
   - `uv run python execute_standalone.py ...`
+  - `--parallel-workers` defaults to `4` (set it lower/higher to control concurrent API runs).
 - Tabulate run metrics (fitness, regret, recall/precision, human-likeness):
   - `uv run python analysis/tabulate_results.py ...`
-- Convergence table:
-  - `uv run python analysis/compute_convergence.py ...`
 
 ## Repo layout
 
@@ -42,7 +41,7 @@ uv sync --extra local
 
 ## Figures and analysis outputs
 
-`analysis/human_decision_models.py` is tree-only and provides:
+`analysis/human_decision_models.py` is a simpler tree and provides:
 
 - `train_trees()` for per-dimension decision-tree training and evaluation
 - `score_trajectory(...)` as the human-likeness scorer
@@ -50,7 +49,6 @@ uv sync --extra local
 
 It writes figures under `analysis/figures/`, including:
 
-- `convergence_by_step.png`
 - `decision_graph_dim_changes.png`
 - `heatmap_*.png` (selection/change heatmaps)
 - `transitions_*.png` (categorical transition matrices)

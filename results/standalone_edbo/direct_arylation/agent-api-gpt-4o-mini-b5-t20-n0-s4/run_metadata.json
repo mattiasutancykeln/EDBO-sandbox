@@ -1,0 +1,11 @@
+{
+  "dataset": "direct_arylation",
+  "seed": 4,
+  "batch_size": 5,
+  "total_budget": 20,
+  "n_init": 0,
+  "backend": "api",
+  "model": "gpt-4o-mini",
+  "strict_search_space": true,
+  "candidate_pool_size": 10
+}

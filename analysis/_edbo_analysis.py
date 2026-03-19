@@ -7,7 +7,6 @@ from typing import Dict, Iterable, List
 
 import numpy as np
 import pandas as pd
-import torch
 
 
 DATASET_FITNESS_FILE = {
@@ -45,8 +44,8 @@ def _infer_metadata_from_path(tensor_path: Path) -> Dict[str, object]:
     dataset = run_dir.parent.name
     file_stem = tensor_path.name
     seed = -1
-    if "indices.pt" in file_stem and "_" in file_stem:
-        seed_part = file_stem.rsplit("_", 1)[-1].replace("indices.pt", "")
+    if ("indices.pt" in file_stem or "indices.json" in file_stem) and "_" in file_stem:
+        seed_part = file_stem.rsplit("_", 1)[-1].replace("indices.pt", "").replace("indices.json", "")
         if seed_part.isdigit():
             seed = int(seed_part)
     model = "unknown"
@@ -66,7 +65,8 @@ def _infer_metadata_from_path(tensor_path: Path) -> Dict[str, object]:
 def discover_runs(results_dir: Path, datasets: Iterable[str]) -> List[RunRecord]:
     dataset_filter = set(datasets)
     records: List[RunRecord] = []
-    for tensor_path in sorted(results_dir.rglob("*indices.pt")):
+    index_paths = sorted(results_dir.rglob("*indices.pt")) + sorted(results_dir.rglob("*indices.json"))
+    for tensor_path in index_paths:
         if "state_dict" in tensor_path.name:
             continue
         run_dir = tensor_path.parent
@@ -78,11 +78,22 @@ def discover_runs(results_dir: Path, datasets: Iterable[str]) -> List[RunRecord]
         dataset = str(metadata.get("dataset", ""))
         if dataset_filter and dataset not in dataset_filter:
             continue
-        tensor = torch.load(tensor_path, map_location="cpu")
-        if isinstance(tensor, torch.Tensor):
-            arr = tensor.detach().cpu().numpy().astype(int).reshape(-1)
+        if tensor_path.suffix == ".json":
+            arr = np.array(json.loads(tensor_path.read_text(encoding="utf-8")), dtype=int).reshape(-1)
         else:
-            arr = np.array(tensor, dtype=int).reshape(-1)
+            # Backwards compatibility for older runs that wrote torch tensors.
+            try:
+                import torch
+            except ImportError as exc:
+                raise RuntimeError(
+                    f"Cannot read legacy tensor file '{tensor_path.name}' without torch installed."
+                ) from exc
+
+            tensor = torch.load(tensor_path, map_location="cpu")
+            if isinstance(tensor, torch.Tensor):
+                arr = tensor.detach().cpu().numpy().astype(int).reshape(-1)
+            else:
+                arr = np.array(tensor, dtype=int).reshape(-1)
         records.append(
             RunRecord(
                 dataset=dataset,

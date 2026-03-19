@@ -18,7 +18,7 @@ results/
       <run-folder>/
         run_metadata.json
         campaign_history.json
-        *indices.pt
+        *indices.json  (or legacy *indices.pt)
 ```
 
 ## 1) Tabulate timestep metrics

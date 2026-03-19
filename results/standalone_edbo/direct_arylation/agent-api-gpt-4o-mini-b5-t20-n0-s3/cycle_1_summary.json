@@ -1,0 +1,16 @@
+{
+  "cycle": 1,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "CsOAc,BrettPhos,p-Xylene,120,0.1",
+    "KOAc,JackiePhos,BuOAc,105,0.057",
+    "KOPiv,X-Phos,DMAc,90,0.1",
+    "CsOAc,PPh3,p-Xylene,105,0.153",
+    "CsOPiv,PPh2Me,BuCN,120,0.1"
+  ],
+  "cycle_mean_fitness": 0.2068,
+  "cycle_max_fitness": 0.5517,
+  "overall_mean_fitness": 0.2068,
+  "overall_max_fitness": 0.5517,
+  "raw_model_response": "<selection>CsOAc, BrettPhos, p-Xylene, 120, 0.1</selection>  \n<selection>KOAc, JackiePhos, BuOAc, 105, 0.057</selection>  \n<selection>KOPiv, X-Phos, DMAc, 90, 0.1</selection>  \n<selection>CsOAc, PPh3, p-Xylene, 105, 0.153</selection>  \n<selection>CsOPiv, PPh2Me, BuCN, 120, 0.1</selection>  \n<selection>KOAc, CgMe-PPh, DMAc, 120, 0.057</selection>  \n<selection>KOPiv, tBPh-CPhos, BuOAc, 90, 0.1</selection>  \n<selection>CsOAc, P(fur)3, p-Xylene, 90, 0.1</selection>  \n<selection>KOAc, PPhtBu2, DMAc, 105, 0.1</selection>  \n<selection>CsOPiv, GorlosPhos HBF4, BuCN, 120, 0.057</selection>  \n<selection>KOPiv, PPhMe2, BuOAc, 90, 0.1</selection>  \n<selection>CsOAc, JackiePhos, DMAc, 105, 0.1</selection>  \n<selection>KOAc, X-Phos, p-Xylene, 120, 0.1</selection>  \n<selection>CsOAc, PPh3, DMAc, 90, 0.1</selection>  \n<selection>CsOPiv, BrettPhos, p-Xylene, 105, 0.057</selection>  \n<selection>KOPiv, CgMe-PPh, BuCN, 120, 0.1</selection>  "
+}

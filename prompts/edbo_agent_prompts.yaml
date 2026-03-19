@@ -35,6 +35,14 @@ retry_prompt: |
   Invalid or duplicate candidates detected: {invalid_or_duplicate_count}
   In the next cycle, avoid duplicates and keep all candidates inside the search space.
 
+selection_retry_prompt: |
+  Some of your previous suggestions were invalid or already selected.
+  The following candidates were accepted: {valid_candidates}
+  The following were rejected (invalid, duplicate, or already selected): {bad_candidates}
+
+  Please propose {needed} more valid candidate(s) to complete the batch.
+  All new suggestions must be within the search space and must not duplicate any already-accepted candidates.
+
 feedback_prompt: |
   We ran the experiment in the wetlab.
   Cycle {cycle} measured outcomes:

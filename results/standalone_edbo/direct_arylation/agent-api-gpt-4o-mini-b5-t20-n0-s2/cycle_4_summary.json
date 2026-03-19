@@ -1,0 +1,16 @@
+{
+  "cycle": 4,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "CsOAc,BrettPhos,BuCN,120,0.057",
+    "KOPiv,GorlosPhos HBF4,DMAc,120,0.057",
+    "CsOAc,BrettPhos,BuCN,90,0.1",
+    "CsOAc,BrettPhos,DMAc,120,0.057",
+    "CsOAc,BrettPhos,DMAc,90,0.1"
+  ],
+  "cycle_mean_fitness": 0.28934,
+  "cycle_max_fitness": 0.5426,
+  "overall_mean_fitness": 0.41235,
+  "overall_max_fitness": 0.8228,
+  "raw_model_response": "Based on the provided search space and the previously validated reactions, here are two proposed candidates that are likely to yield high results:\n\n<selection>KOPiv,GorlosPhos HBF4,DMAc,105,0.1</selection>  \n<selection>CsOAc,BrettPhos,DMAc,90,0.1</selection>  "
+}

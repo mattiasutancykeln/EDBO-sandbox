@@ -5,8 +5,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List
 
-import numpy as np
-
 from src.config import RunConfig
 from src.data.datasets import ReactionDataset
 from src.io.results import (
@@ -15,6 +13,7 @@ from src.io.results import (
     save_cycle_summary,
     save_indices_tensor,
     save_metadata,
+    save_response_bank,
     slugify_model_name,
 )
 from src.llm.parsing import extract_candidate_keys, pick_valid_keys
@@ -51,40 +50,37 @@ class AgentCampaign:
         self.run_dir = cfg.output_dir / cfg.dataset / f"{self.run_name}-s{cfg.seed}"
         ensure_dir(self.run_dir)
         self.history: List[Dict] = []
+        self.response_bank: List[Dict] = []
         self.selected_indices: List[int] = dataset.random_initial_indices(cfg.n_init, cfg.seed)
 
     def _remaining_budget(self) -> int:
         return max(0, self.cfg.total_budget - len(self.selected_indices))
 
-    def _sample_random_unseen(self, n: int) -> List[int]:
-        unseen = self.dataset.unseen_indices(self.selected_indices)
-        if not unseen:
-            return []
-        rng = np.random.default_rng(self.cfg.seed + len(self.selected_indices) + 13)
-        take = min(n, len(unseen))
-        return rng.choice(np.array(unseen, dtype=int), size=take, replace=False).tolist()
-
-    def _cycle_prompt(self, cycle: int, retry_context: str = "") -> str:
-        known_table = self.dataset.top_table(self.selected_indices, n=15)
+    def _cycle_prompt(self, cycle: int, retry_context: str = "", batch_size: int | None = None) -> str:
+        actual_batch = batch_size if batch_size is not None else self.cfg.batch_size
+        pool_size = max(actual_batch, actual_batch * self.cfg.candidate_multiplier)
+        known_table = self.dataset.top_table(self.selected_indices, n=25)
         return self.prompts["initial_prompt"].format(
             dataset_name=self.dataset.name,
             cycle=cycle,
             max_cycles=self.max_cycles,
-            batch_size=self.cfg.batch_size,
+            batch_size=actual_batch,
             remaining_budget=self._remaining_budget(),
-            candidate_pool_size=self.cfg.candidate_pool_size,
+            candidate_pool_size=pool_size,
             search_space=self.dataset.search_space_summary(),
             known_results=known_table,
             retry_context=retry_context,
         )
 
-    def _feedback_message(self, cycle: int, cycle_indices: List[int]) -> str:
-        cycle_rows = self.dataset.rows_for_indices(cycle_indices)[["values", "fitness"]]
-        return self.prompts["feedback_prompt"].format(
-            cycle=cycle,
-            cycle_results=cycle_rows.round(4).to_string(index=False),
-            best_so_far=float(self.dataset.rows_for_indices(self.selected_indices)["fitness"].max()),
-            mean_so_far=float(self.dataset.rows_for_indices(self.selected_indices)["fitness"].mean()),
+    def _build_retry_context(
+        self, valid_keys: List[str], bad_keys: List[str], needed: int
+    ) -> str:
+        valid_str = ", ".join(valid_keys) if valid_keys else "none"
+        bad_str = ", ".join(bad_keys) if bad_keys else "none"
+        return self.prompts["selection_retry_prompt"].format(
+            valid_candidates=valid_str,
+            bad_candidates=bad_str,
+            needed=needed,
         )
 
     def _resolve_indices(self, keys: List[str], requested: int) -> List[int]:
@@ -114,24 +110,65 @@ class AgentCampaign:
         }
         save_metadata(self.run_dir, metadata)
         cycle = 0
-        retry_context = ""
 
         while self._remaining_budget() > 0:
             cycle += 1
-            desired = min(self.cfg.batch_size, self._remaining_budget())
-            prompt = self._cycle_prompt(cycle, retry_context=retry_context)
-            response = self.llm.generate(self.prompts["system_prompt"], prompt)
-            candidates = extract_candidate_keys(response)
-            valid_keys = pick_valid_keys(
-                candidates=candidates,
-                key_exists=self.dataset.key_exists,
-                already_selected=self.dataset.rows_for_indices(self.selected_indices)["values"].tolist(),
-                batch_size=desired,
-                strict_search_space=self.cfg.strict_search_space,
-            )
-            cycle_indices = self._resolve_indices(valid_keys, requested=desired)
-            if len(cycle_indices) < desired:
-                cycle_indices.extend(self._sample_random_unseen(desired - len(cycle_indices)))
+            # How many experiments we will actually commit this cycle.
+            to_select = min(self.cfg.batch_size, self._remaining_budget())
+            # Ask the model for 1.5× that amount so invalid candidates have a
+            # buffer to absorb without triggering a retry.
+            desired = min(math.ceil(to_select * 1.5), self._remaining_budget())
+
+            all_valid_keys: List[str] = []
+            all_bad_keys: List[str] = []
+            retry_context = ""
+            last_response = ""
+            retries_per_cycle = min(self.cfg.max_retries, 5)
+
+            # Total attempts = 1 initial call + retries_per_cycle retries.
+            for attempt in range(retries_per_cycle + 1):
+                needed = desired - len(all_valid_keys)
+                prompt = self._cycle_prompt(cycle, retry_context=retry_context, batch_size=needed)
+                last_response = self.llm.generate(self.prompts["system_prompt"], prompt)
+                candidates = extract_candidate_keys(last_response)
+
+                already_selected_values = (
+                    self.dataset.rows_for_indices(self.selected_indices)["values"].tolist()
+                    + all_valid_keys
+                )
+                new_valid = pick_valid_keys(
+                    candidates=candidates,
+                    key_exists=self.dataset.key_exists,
+                    already_selected=already_selected_values,
+                    batch_size=needed,
+                    strict_search_space=self.cfg.strict_search_space,
+                )
+                bad_set = set(all_bad_keys)
+                new_bad = [c for c in candidates if c not in set(new_valid)]
+                all_valid_keys.extend(new_valid)
+                all_bad_keys.extend(b for b in new_bad if b not in bad_set)
+
+                self.response_bank.append(
+                    {
+                        "cycle": cycle,
+                        "attempt": attempt + 1,
+                        "to_select": to_select,
+                        "desired_with_padding": desired,
+                        "needed_this_attempt": needed,
+                        "retry_context": retry_context,
+                        "prompt": prompt,
+                        "raw_model_response": last_response,
+                    }
+                )
+
+                if len(all_valid_keys) >= to_select:
+                    break
+
+                retry_context = self._build_retry_context(
+                    all_valid_keys, all_bad_keys, desired - len(all_valid_keys)
+                )
+
+            cycle_indices = self._resolve_indices(all_valid_keys, requested=to_select)
 
             self.selected_indices.extend(cycle_indices)
             cycle_rows = self.dataset.rows_for_indices(cycle_indices)
@@ -144,15 +181,10 @@ class AgentCampaign:
                 "cycle_max_fitness": float(cycle_rows["fitness"].max()) if not cycle_rows.empty else 0.0,
                 "overall_mean_fitness": float(full_rows["fitness"].mean()) if not full_rows.empty else 0.0,
                 "overall_max_fitness": float(full_rows["fitness"].max()) if not full_rows.empty else 0.0,
-                "raw_model_response": response,
+                "raw_model_response": last_response,
             }
             self.history.append(cycle_summary)
             save_cycle_summary(self.run_dir, cycle, cycle_summary)
-            retry_context = self.prompts["retry_prompt"].format(
-                previous_response=response,
-                invalid_or_duplicate_count=max(0, desired - len(valid_keys)),
-                feedback=self._feedback_message(cycle, cycle_indices),
-            )
 
         tensor_name = (
             f"AGENT-{self.dataset.name}-{self.cfg.llm.backend}-"
@@ -160,6 +192,7 @@ class AgentCampaign:
         )
         save_indices_tensor(self.run_dir, tensor_name, self.selected_indices)
         save_campaign_history(self.run_dir, self.history)
+        save_response_bank(self.run_dir, self.response_bank)
 
         full = self.dataset.rows_for_indices(self.selected_indices)
         return CampaignResult(

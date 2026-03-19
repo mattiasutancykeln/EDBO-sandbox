@@ -1,0 +1,16 @@
+{
+  "cycle": 4,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "KOPiv,PPh3,DMAc,120,0.1",
+    "CsOAc,PPh3,DMAc,105,0.1",
+    "CsOAc,CgMe-PPh,DMAc,120,0.1",
+    "KOPiv,X-Phos,DMAc,105,0.1",
+    "KOAc,PPh3,p-Xylene,120,0.1"
+  ],
+  "cycle_mean_fitness": 0.62852,
+  "cycle_max_fitness": 0.8645999999999999,
+  "overall_mean_fitness": 0.3448,
+  "overall_max_fitness": 0.8732,
+  "raw_model_response": "Based on the current data and the search space, here are 10 proposed candidate reactions prioritized for likely high-yield and information-gain:\n\n<selection>CsOAc,BrettPhos,DMAc,120,0.1</selection>  \n<selection>KOPiv,PPh3,DMAc,120,0.1</selection>  \n<selection>CsOAc,PPh3,DMAc,105,0.1</selection>  \n<selection>CsOAc,CgMe-PPh,DMAc,120,0.1</selection>  \n<selection>KOPiv,X-Phos,DMAc,105,0.1</selection>  \n<selection>KOAc,PPh3,p-Xylene,120,0.1</selection>  \n<selection>CsOAc,X-Phos,BuOAc,90,0.1</selection>  \n<selection>KOAc,BrettPhos,DMAc,90,0.1</selection>  \n<selection>KOPiv,PPh2Me,DMAc,120,0.057</selection>  \n<selection>CsOPiv,GorlosPhos HBF4,BuOAc,105,0.1</selection>  \n\nThese candidates are selected to explore variations in base, ligand, and solvent while maintaining higher temperatures and concentrations that have been associated with better yields."
+}

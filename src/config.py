@@ -27,6 +27,7 @@ class RunConfig:
     prompt_file: Path
     data_dir: Path
     llm: LLMConfig
+    max_retries: int = 5
     verbose: bool = False
 
     @property
@@ -46,3 +47,5 @@ class RunConfig:
             raise ValueError("n_init must be smaller than total_budget")
         if self.candidate_multiplier <= 0:
             raise ValueError("candidate_multiplier must be > 0")
+        if self.max_retries < 0:
+            raise ValueError("max_retries must be >= 0")

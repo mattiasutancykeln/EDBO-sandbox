@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from abc import ABC, abstractmethod
+from typing import Any, Dict
 
 from src.config import LLMConfig
 
@@ -27,6 +28,29 @@ class BaseLLMClient(ABC):
     @abstractmethod
     def generate(self, system_prompt: str, user_prompt: str) -> str:
         raise NotImplementedError
+
+    def generate_with_details(self, system_prompt: str, user_prompt: str) -> Dict[str, Any]:
+        return {
+            "response_text": self.generate(system_prompt, user_prompt),
+            "reasoning_trace": None,
+            "raw_response": None,
+        }
+
+
+def _safe_model_dump(obj: Any) -> Any:
+    if obj is None:
+        return None
+    if hasattr(obj, "model_dump"):
+        try:
+            return obj.model_dump()
+        except (TypeError, ValueError, AttributeError):
+            return str(obj)
+    if hasattr(obj, "dict"):
+        try:
+            return obj.dict()
+        except (TypeError, ValueError, AttributeError):
+            return str(obj)
+    return str(obj)
 
 
 class OpenAILLMClient(BaseLLMClient):
@@ -54,6 +78,34 @@ class OpenAILLMClient(BaseLLMClient):
         response = self.client.chat.completions.create(**payload)
         return response.choices[0].message.content or ""
 
+    def generate_with_details(self, system_prompt: str, user_prompt: str) -> Dict[str, Any]:
+        payload = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": self.temperature,
+        }
+        if self.model.lower().startswith("gpt-5"):
+            payload["max_completion_tokens"] = self.max_tokens
+        else:
+            payload["max_tokens"] = self.max_tokens
+
+        response = self.client.chat.completions.create(**payload)
+        message = response.choices[0].message if response.choices else None
+        response_text = message.content if message and message.content else ""
+        reasoning_trace = None
+        if message is not None:
+            reasoning_trace = getattr(message, "reasoning", None)
+            if reasoning_trace is None:
+                reasoning_trace = getattr(message, "reasoning_content", None)
+        return {
+            "response_text": response_text,
+            "reasoning_trace": reasoning_trace,
+            "raw_response": _safe_model_dump(response),
+        }
+
 
 class LambdaLLMClient(BaseLLMClient):
     """Lambda Labs hosted models (Qwen, DeepSeek, etc.) via OpenAI-compatible API."""
@@ -80,6 +132,29 @@ class LambdaLLMClient(BaseLLMClient):
         )
         return response.choices[0].message.content or ""
 
+    def generate_with_details(self, system_prompt: str, user_prompt: str) -> Dict[str, Any]:
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            temperature=self.temperature,
+            max_tokens=self.max_tokens,
+        )
+        message = response.choices[0].message if response.choices else None
+        response_text = message.content if message and message.content else ""
+        reasoning_trace = None
+        if message is not None:
+            reasoning_trace = getattr(message, "reasoning", None)
+            if reasoning_trace is None:
+                reasoning_trace = getattr(message, "reasoning_content", None)
+        return {
+            "response_text": response_text,
+            "reasoning_trace": reasoning_trace,
+            "raw_response": _safe_model_dump(response),
+        }
+
 
 class AnthropicLLMClient(BaseLLMClient):
     def __init__(self, cfg: LLMConfig):
@@ -98,6 +173,28 @@ class AnthropicLLMClient(BaseLLMClient):
             messages=[{"role": "user", "content": user_prompt}],
         )
         return message.content[0].text if message.content else ""
+
+    def generate_with_details(self, system_prompt: str, user_prompt: str) -> Dict[str, Any]:
+        message = self.client.messages.create(
+            model=self.model,
+            max_tokens=self.max_tokens,
+            temperature=self.temperature,
+            system=system_prompt,
+            messages=[{"role": "user", "content": user_prompt}],
+        )
+        content_blocks = message.content or []
+        text_parts = [getattr(block, "text", "") for block in content_blocks if getattr(block, "text", "")]
+        reasoning_parts = []
+        for block in content_blocks:
+            if getattr(block, "type", "") == "thinking":
+                thinking = getattr(block, "thinking", None)
+                if thinking:
+                    reasoning_parts.append(thinking)
+        return {
+            "response_text": "\n".join(text_parts).strip(),
+            "reasoning_trace": "\n".join(reasoning_parts).strip() if reasoning_parts else None,
+            "raw_response": _safe_model_dump(message),
+        }
 
 
 class LocalLLMClient(BaseLLMClient):
@@ -151,6 +248,14 @@ class LocalLLMClient(BaseLLMClient):
         )
         new_tokens = generated[:, inputs["input_ids"].shape[-1]:]
         return self.tokenizer.decode(new_tokens[0], skip_special_tokens=True).strip()
+
+    def generate_with_details(self, system_prompt: str, user_prompt: str) -> Dict[str, Any]:
+        response_text = self.generate(system_prompt, user_prompt)
+        return {
+            "response_text": response_text,
+            "reasoning_trace": None,
+            "raw_response": None,
+        }
 
 
 def build_llm_client(cfg: LLMConfig) -> BaseLLMClient:

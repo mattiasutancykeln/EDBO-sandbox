@@ -1,0 +1,10 @@
+{
+  "cycle": 1,
+  "n_selected_this_cycle": 0,
+  "selected_values": [],
+  "cycle_mean_fitness": 0.0,
+  "cycle_max_fitness": 0.0,
+  "overall_mean_fitness": 0.0,
+  "overall_max_fitness": 0.0,
+  "raw_model_response": "Here are 16 valid candidate reactions for your aryl amination experiment, ensuring none duplicate already accepted candidates:\n\n<selection>Brc1ccccn1,C(N(Cc1ccccc1)c2ccon2)c3ccccc3,CN(C)/C(N(C)C)=N\\C(C)(C)C,CC(C)C1=CC(C(C)C)=CC(C(C)C)=C1C2=C(P(C(C)(C)C)C(C)(C)C)C(OC)=CC=C2OC</selection>  \n<selection>CCc1ccc(Br)cc1,C(N(Cc1ccccc1)c2oncc2)c3ccccc3,CN1CCCN2CCCN=C12,CC(C)C1=CC(C(C)C)=CC(C(C)C)=C1C2=C(P(C3CCCCC3)C4CCCCC4)C=CC=C2</selection>  \n<selection>Clc1ccccn1,o1cc(cn1)c2ccccc2,CN(C)P(N(C)C)(N(C)C)=NP(N(C)C)(N(C)C)=NCC,CCOC(=O)c1cc(on1)c2occc2</selection>  \n<selection>COc1ccc(Br)cc1,Cc1ccon1,CN(C)P(N(C)C)(N(C)C)=NP(N(C)C)(N(C)C)=NCC,Clc1cccnc1</selection>  \n<selection>COc1ccc(Cl)cc1,Cc1onc(c1)n2cccc2,FC(F)(F)c1ccc(Br)cc1,FC(F)(F)c1ccc(Cl)cc1</selection>  \n<selection>CCOC(=O)c1cc(C)on1,CCOC(=O)c1ccon1,CN(C)P(N(C)C)(N(C)C)=NP(N(C)C)(N(C)C)=NCC,COC(=O)c1cc(on1)c2sccc2</selection>  \n<selection>o1ccc(n1)c2ccccc2,Cc1onc(C)c1,Cc1onc(c1)n2cccc2,o1ncc2ccccc12</selection>  \n\nThese candidates are designed to maximize the potential for high yields and information gain based on the provided search space."
+}

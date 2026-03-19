@@ -1,0 +1,16 @@
+{
+  "cycle": 2,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "KOPiv,BrettPhos,DMAc,90,0.1",
+    "CsOAc,X-Phos,p-Xylene,120,0.1",
+    "CsOAc,BrettPhos,p-Xylene,105,0.1",
+    "KOAc,X-Phos,BuOAc,105,0.1",
+    "CsOAc,PPh3,p-Xylene,120,0.1"
+  ],
+  "cycle_mean_fitness": 0.37692,
+  "cycle_max_fitness": 0.6717,
+  "overall_mean_fitness": 0.29185999999999995,
+  "overall_max_fitness": 0.6717,
+  "raw_model_response": "Based on the best validated reactions and the search space provided, here are 16 proposed reaction conditions, prioritized for likely high yield and information gain:\n\n<selection>KOPiv,X-Phos,DMAc,90,0.1</selection>  \n<selection>KOPiv,BrettPhos,DMAc,90,0.1</selection>  \n<selection>CsOAc,X-Phos,p-Xylene,120,0.1</selection>  \n<selection>CsOAc,BrettPhos,p-Xylene,105,0.1</selection>  \n<selection>KOAc,X-Phos,BuOAc,105,0.1</selection>  \n<selection>CsOAc,PPh3,p-Xylene,120,0.1</selection>  \n<selection>KOPiv,PPh2Me,DMAc,120,0.1</selection>  \n<selection>CsOAc,PPhMe2,p-Xylene,90,0.1</selection>  \n<selection>CsOPiv,PPh3,DMAc,105,0.1</selection>  \n<selection>KOAc,CgMe-PPh,BuOAc,105,0.057</selection>  \n<selection>KOPiv,PPh3,DMAc,120,0.1</selection>  \n<selection>CsOAc,PPh3,BuCN,90,0.057</selection>  \n<selection>KOAc,GorlosPhos,p-Xylene,120,0.1</selection>  \n<selection>CsOAc,JackiePhos,BuOAc,90,0.1</selection>  \n<selection>KOAc,X-Phos,BuCN,120,0.1</selection>  \n<selection>CsOAc,PPh2Me,DMAc,90,0.1</selection>  \n\nThese candidates are designed to explore variations in ligands, bases, solvents, temperatures, and concentrations while building on the best performing reactions identified in previous cycles."
+}
