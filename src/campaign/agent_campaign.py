@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List
@@ -52,13 +53,27 @@ class AgentCampaign:
         self.history: List[Dict] = []
         self.response_bank: List[Dict] = []
         self.selected_indices: List[int] = dataset.random_initial_indices(cfg.n_init, cfg.seed)
+        self.allowed_values_by_component: List[List[str]] = [
+            sorted({str(v).strip() for v in self.dataset.frame[col].tolist()}, key=str)
+            for col in self.dataset.component_columns
+        ]
 
     def _remaining_budget(self) -> int:
         return max(0, self.cfg.total_budget - len(self.selected_indices))
 
-    def _cycle_prompt(self, cycle: int, retry_context: str = "", batch_size: int | None = None) -> str:
-        actual_batch = batch_size if batch_size is not None else self.cfg.batch_size
-        pool_size = max(actual_batch, actual_batch * self.cfg.candidate_multiplier)
+    def _cycle_prompt(
+        self,
+        cycle: int,
+        retry_context: str = "",
+        target_batch_size: int | None = None,
+        candidate_pool_size: int | None = None,
+    ) -> str:
+        actual_batch = target_batch_size if target_batch_size is not None else self.cfg.batch_size
+        pool_size = (
+            candidate_pool_size
+            if candidate_pool_size is not None
+            else max(actual_batch, math.ceil(actual_batch * 1.5))
+        )
         known_table = self.dataset.top_table(self.selected_indices, n=25)
         return self.prompts["initial_prompt"].format(
             dataset_name=self.dataset.name,
@@ -127,10 +142,24 @@ class AgentCampaign:
 
             # Total attempts = 1 initial call + retries_per_cycle retries.
             for attempt in range(retries_per_cycle + 1):
-                needed = desired - len(all_valid_keys)
-                prompt = self._cycle_prompt(cycle, retry_context=retry_context, batch_size=needed)
+                needed = to_select - len(all_valid_keys)
+                pool_this_attempt = (
+                    desired
+                    if attempt == 0
+                    else min(math.ceil(needed * 1.5), self._remaining_budget())
+                )
+                prompt = self._cycle_prompt(
+                    cycle,
+                    retry_context=retry_context,
+                    target_batch_size=to_select,
+                    candidate_pool_size=pool_this_attempt,
+                )
                 last_response = self.llm.generate(self.prompts["system_prompt"], prompt)
-                candidates = extract_candidate_keys(last_response)
+                candidates = extract_candidate_keys(
+                    last_response,
+                    expected_num_components=len(self.dataset.component_columns),
+                    allowed_values_by_component=self.allowed_values_by_component,
+                )
 
                 already_selected_values = (
                     self.dataset.rows_for_indices(self.selected_indices)["values"].tolist()
@@ -165,10 +194,20 @@ class AgentCampaign:
                     break
 
                 retry_context = self._build_retry_context(
-                    all_valid_keys, all_bad_keys, desired - len(all_valid_keys)
+                    all_valid_keys, all_bad_keys, to_select - len(all_valid_keys)
                 )
 
             cycle_indices = self._resolve_indices(all_valid_keys, requested=to_select)
+            if len(cycle_indices) < to_select:
+                msg = (
+                    f"Cycle {cycle}: max retries reached ({retries_per_cycle}) but only "
+                    f"{len(cycle_indices)}/{to_select} valid candidate(s) were parsed. "
+                    "Failing fast to surface parser/output-schema issues."
+                )
+                # Persist raw model outputs gathered so far to simplify debugging.
+                save_response_bank(self.run_dir, self.response_bank)
+                warnings.warn(msg, RuntimeWarning, stacklevel=2)
+                raise RuntimeError(msg)
 
             self.selected_indices.extend(cycle_indices)
             cycle_rows = self.dataset.rows_for_indices(cycle_indices)

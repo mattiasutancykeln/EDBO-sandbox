@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 import re
-from typing import Iterable, List
+from typing import Iterable, List, Sequence
 
 
-SELECTION_BLOCK_RE = re.compile(r"<selection>(.*?)</selection>", re.IGNORECASE | re.DOTALL)
+SELECTION_BLOCK_RE = re.compile(r"<selection[^>]*>(.*?)</selection>", re.IGNORECASE | re.DOTALL)
+ANGLE_BLOCK_RE = re.compile(r"<([^<>]+)>", re.DOTALL)
 
 
 def _normalize_key(key: str) -> str:
@@ -13,31 +14,107 @@ def _normalize_key(key: str) -> str:
     return key
 
 
-def extract_candidate_keys(response_text: str) -> List[str]:
+def _normalize_for_match(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+def _strip_list_prefix(text: str) -> str:
+    # Remove only list markers like "1) ", "1. ", "-", "*", but do not strip
+    # chemistry names that legitimately start with "1-" (for example 1-bromo-...).
+    text = re.sub(r"^\s*\d+[\.\)]\s+", "", text).strip()
+    text = re.sub(r"^\s*[\-\*]\s+", "", text).strip()
+    return text
+
+
+def _extract_values_from_labeled_tokens(tokens: List[str]) -> List[str]:
+    cleaned: List[str] = []
+    for token in tokens:
+        part = token.strip()
+        if not part:
+            continue
+        if ":" in part:
+            left, right = part.split(":", 1)
+            # If left side looks like a short label, keep only right side.
+            if re.fullmatch(r"[A-Za-z0-9_\-\s]{1,40}", left.strip()):
+                part = right.strip()
+        elif "=" in part:
+            left, right = part.split("=", 1)
+            if re.fullmatch(r"[A-Za-z0-9_\-\s]{1,40}", left.strip()):
+                part = right.strip()
+        part = _strip_list_prefix(part)
+        if part:
+            cleaned.append(part)
+    return cleaned
+
+
+def _match_components_from_text(
+    text: str, allowed_values_by_component: Sequence[Sequence[str]]
+) -> str | None:
+    lower_text = text.lower()
+    norm_text = _normalize_for_match(text)
+    matched: List[str] = []
+    for allowed_values in allowed_values_by_component:
+        hits = [v for v in allowed_values if v.lower() in lower_text]
+        if not hits:
+            hits = [v for v in allowed_values if _normalize_for_match(v) in norm_text]
+        if not hits:
+            return None
+        # Prefer the most specific textual hit when multiple are present.
+        hits.sort(key=len, reverse=True)
+        matched.append(hits[0])
+    return _normalize_key(",".join(matched))
+
+
+def extract_candidate_keys(
+    response_text: str,
+    expected_num_components: int | None = None,
+    allowed_values_by_component: Sequence[Sequence[str]] | None = None,
+) -> List[str]:
     blocks = SELECTION_BLOCK_RE.findall(response_text)
     if not blocks:
-        blocks = [response_text]
+        # Fall back to any angle-bracket blocks, then full response.
+        angle_blocks = [b.strip() for b in ANGLE_BLOCK_RE.findall(response_text) if b.strip()]
+        blocks = angle_blocks or [response_text]
 
     candidates: List[str] = []
     for block in blocks:
+        if (
+            allowed_values_by_component is not None
+            and expected_num_components is not None
+            and len(allowed_values_by_component) == expected_num_components
+        ):
+            # Try recovering one full tuple directly from the block text.
+            matched_block = _match_components_from_text(block, allowed_values_by_component)
+            if matched_block is not None:
+                candidates.append(matched_block)
+
         lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
         if not lines:
             lines = [s.strip() for s in block.split(";") if s.strip()]
         for line in lines:
-            line = re.sub(r"^[\-\*\d\.\)\s]+", "", line).strip()
+            line = _strip_list_prefix(line)
             if not line:
                 continue
-            # Handles "1.base=...,2.ligand=...,3.solvent=..."
-            if "=" in line and "," in line:
-                parts = []
-                for token in [tok.strip() for tok in line.split(",") if tok.strip()]:
-                    if "=" in token:
-                        parts.append(token.split("=", 1)[1].strip())
-                if parts:
-                    candidates.append(_normalize_key(",".join(parts)))
+            tokens = [tok.strip() for tok in line.split(",") if tok.strip()]
+            values_only = _extract_values_from_labeled_tokens(tokens)
+
+            if expected_num_components is not None and values_only:
+                if len(values_only) >= expected_num_components:
+                    candidates.append(_normalize_key(",".join(values_only[:expected_num_components])))
+                    # Keep going: line-level fuzzy matching can still recover
+                    # a valid tuple when comma tokenization is noisy.
+            elif line.count(",") >= 3:
+                candidates.append(_normalize_key(",".join(values_only) if values_only else line))
+
+            if (
+                allowed_values_by_component is not None
+                and expected_num_components is not None
+                and len(allowed_values_by_component) == expected_num_components
+            ):
+                matched = _match_components_from_text(line, allowed_values_by_component)
+                if matched is not None:
+                    candidates.append(matched)
                     continue
-            if line.count(",") >= 3:
-                candidates.append(_normalize_key(line))
 
     deduped: List[str] = []
     seen = set()

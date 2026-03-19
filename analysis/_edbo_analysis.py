@@ -11,7 +11,7 @@ import pandas as pd
 
 DATASET_FITNESS_FILE = {
     "direct_arylation": "direct_arylation_with_names.csv",
-    "aryl_amination": "aryl_amination.csv",
+    "aryl_amination": "aryl_amination_string.csv",
 }
 
 
@@ -44,8 +44,17 @@ def _infer_metadata_from_path(tensor_path: Path) -> Dict[str, object]:
     dataset = run_dir.parent.name
     file_stem = tensor_path.name
     seed = -1
-    if ("indices.pt" in file_stem or "indices.json" in file_stem) and "_" in file_stem:
-        seed_part = file_stem.rsplit("_", 1)[-1].replace("indices.pt", "").replace("indices.json", "")
+    if (
+        "indices.pt" in file_stem
+        or "indices.json" in file_stem
+        or "indicesjson" in file_stem
+    ) and "_" in file_stem:
+        seed_part = (
+            file_stem.rsplit("_", 1)[-1]
+            .replace("indices.pt", "")
+            .replace("indices.json", "")
+            .replace("indicesjson", "")
+        )
         if seed_part.isdigit():
             seed = int(seed_part)
     model = "unknown"
@@ -65,7 +74,11 @@ def _infer_metadata_from_path(tensor_path: Path) -> Dict[str, object]:
 def discover_runs(results_dir: Path, datasets: Iterable[str]) -> List[RunRecord]:
     dataset_filter = set(datasets)
     records: List[RunRecord] = []
-    index_paths = sorted(results_dir.rglob("*indices.pt")) + sorted(results_dir.rglob("*indices.json"))
+    index_paths = (
+        sorted(results_dir.rglob("*indices.pt"))
+        + sorted(results_dir.rglob("*indices.json"))
+        + sorted(results_dir.rglob("*indicesjson"))
+    )
     for tensor_path in index_paths:
         if "state_dict" in tensor_path.name:
             continue
@@ -78,7 +91,8 @@ def discover_runs(results_dir: Path, datasets: Iterable[str]) -> List[RunRecord]
         dataset = str(metadata.get("dataset", ""))
         if dataset_filter and dataset not in dataset_filter:
             continue
-        if tensor_path.suffix == ".json":
+        is_json_indices = tensor_path.suffix == ".json" or tensor_path.name.endswith("indicesjson")
+        if is_json_indices:
             arr = np.array(json.loads(tensor_path.read_text(encoding="utf-8")), dtype=int).reshape(-1)
         else:
             # Backwards compatibility for older runs that wrote torch tensors.

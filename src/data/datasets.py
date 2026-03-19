@@ -104,7 +104,7 @@ def load_dataset(dataset_name: str, data_dir: Path) -> ReactionDataset:
             fitness_column="fitness",
         )
     if dataset_name == "aryl_amination":
-        csv_path = data_dir / "aryl_amination.csv"
+        csv_path = data_dir / "aryl_amination_string.csv"
         frame = pd.read_csv(csv_path)
         return ReactionDataset(
             name=dataset_name,

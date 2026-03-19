@@ -2,15 +2,15 @@
   "cycle": 1,
   "n_selected_this_cycle": 5,
   "selected_values": [
-    "CsOAc,BrettPhos,BuCN,120,0.1",
-    "KOPiv,X-Phos,DMAc,105,0.153",
-    "CsOPiv,JackiePhos,p-Xylene,90,0.1",
-    "KOAc,PPh3,BuOAc,120,0.057",
-    "KOPiv,GorlosPhos HBF4,DMAc,105,0.1"
+    "CsOAc,BrettPhos,DMAc,120,0.1",
+    "KOAc,X-Phos,p-Xylene,105,0.057",
+    "CsOPiv,PPh3,BuOAc,90,0.1",
+    "KOPiv,JackiePhos,BuCN,120,0.153",
+    "KOAc,CgMe-PPh,DMAc,90,0.1"
   ],
-  "cycle_mean_fitness": 0.40606,
-  "cycle_max_fitness": 0.8228,
-  "overall_mean_fitness": 0.40606,
-  "overall_max_fitness": 0.8228,
-  "raw_model_response": "Here are 16 proposed candidate reactions for the direct arylation experiment, prioritized based on likely high-yield conditions and information gain:\n\n<selection>CsOAc, BrettPhos, BuCN, 120, 0.1</selection>  \n<selection>KOPiv, X-Phos, DMAc, 105, 0.153</selection>  \n<selection>CsOPiv, JackiePhos, p-Xylene, 90, 0.1</selection>  \n<selection>KOAc, PPh3, BuOAc, 120, 0.057</selection>  \n<selection>KOPiv, GorlosPhos HBF4, DMAc, 105, 0.1</selection>  \n<selection>CsOAc, PPh2Me, BuCN, 90, 0.1</selection>  \n<selection>CsOPiv, PCy3 HBF4, p-Xylene, 120, 0.153</selection>  \n<selection>KOAc, P(fur)3, BuOAc, 105, 0.057</selection>  \n<selection>CsOAc, tBPh-CPhos, DMAc, 90, 0.1</selection>  \n<selection>KOPiv, PPhMe2, p-Xylene, 120, 0.1</selection>  \n<selection>KOAc, X-Phos, BuCN, 105, 0.1</selection>  \n<selection>CsOAc, PPhtBu2, BuOAc, 90, 0.153</selection>  \n<selection>KOPiv, JackiePhos, DMAc, 120, 0.1</selection>  \n<selection>CsOPiv, PPh3, p-Xylene, 90, 0.057</selection>  \n<selection>KOAc, CgMe-PPh, BuCN, 105, 0.1</selection>  \n<selection>CsOAc, BrettPhos, p-Xylene, 120, 0.057</selection>  "
+  "cycle_mean_fitness": 0.10289999999999999,
+  "cycle_max_fitness": 0.2051,
+  "overall_mean_fitness": 0.10289999999999999,
+  "overall_max_fitness": 0.2051,
+  "raw_model_response": "Here are eight proposed reactions based on the provided search space, prioritizing likely high-yield and information-gain experiments:\n\n<selection>CsOAc, BrettPhos, DMAc, 120, 0.1</selection>  \n<selection>KOAc, X-Phos, p-Xylene, 105, 0.057</selection>  \n<selection>CsOPiv, PPh3, BuOAc, 90, 0.1</selection>  \n<selection>KOPiv, JackiePhos, BuCN, 120, 0.153</selection>  \n<selection>KOAc, CgMe-PPh, DMAc, 90, 0.1</selection>  \n<selection>CsOAc, PPhtBu2, p-Xylene, 105, 0.057</selection>  \n<selection>KOPiv, PPh2Me, BuOAc, 120, 0.1</selection>  \n<selection>CsOPiv, GorlosPhos HBF4, DMAc, 90, 0.153</selection>  "
 }

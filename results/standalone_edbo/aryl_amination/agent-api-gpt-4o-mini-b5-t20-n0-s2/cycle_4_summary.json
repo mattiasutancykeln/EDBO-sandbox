@@ -1,0 +1,16 @@
+{
+  "cycle": 4,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "1-iodo-4-methoxybenzene,3-phenylisoxazole,P2Et,Pd0-t-Bu-BrettPhos",
+    "1-chloro-4-(trifluoromethyl)benzene,5-(2,6-difluorophenyl)isoxazole,MTBD,Pd0-Ad-BrettPhos",
+    "3-bromopyridine,5-methylisoxazole,BTMG,Pd0-t-Bu-X-Phos",
+    "2-iodopyridine,5-phenylisoxazole,MTBD,Pd0-Ad-BrettPhos",
+    "1-chloro-4-methoxybenzene,3-phenylisoxazole,BTMG,Pd0-Ad-BrettPhos"
+  ],
+  "cycle_mean_fitness": 0.4236132862293286,
+  "cycle_max_fitness": 0.9507021066702107,
+  "overall_mean_fitness": 0.37949631041913107,
+  "overall_max_fitness": 0.9507021066702107,
+  "raw_model_response": "Here are two proposed candidates for your reaction conditions, both of which are valid and have not been previously selected:\n\n<selection>1-iodo-4-(trifluoromethyl)benzene,3-methylisoxazole,P2Et,Pd0-X-Phos</selection>  \n<selection>1-chloro-4-methoxybenzene,3-phenylisoxazole,BTMG,Pd0-Ad-BrettPhos</selection>"
+}

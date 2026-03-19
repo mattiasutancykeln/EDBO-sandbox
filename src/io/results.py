@@ -35,7 +35,7 @@ def save_response_bank(run_dir: Path, response_bank: List[Dict[str, Any]]) -> No
 def save_indices_tensor(run_dir: Path, tensor_name: str, indices: List[int]) -> None:
     # Keep the function name for backwards compatibility, but store plain JSON
     # so API-mode runs do not depend on torch.
-    out_name = tensor_name[:-3] + "json" if tensor_name.endswith(".pt") else tensor_name
+    out_name = tensor_name[:-3] + ".json" if tensor_name.endswith(".pt") else tensor_name
     out_path = run_dir / out_name
     with out_path.open("w", encoding="utf-8") as handle:
         json.dump([int(i) for i in indices], handle, indent=2)

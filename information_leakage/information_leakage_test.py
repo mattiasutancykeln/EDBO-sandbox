@@ -29,7 +29,7 @@ def _dataset_csv_path(dataset_name: str, data_dir: Path) -> Path:
     if dataset_name == "direct_arylation":
         return data_dir / "direct_arylation_with_names.csv"
     if dataset_name == "aryl_amination":
-        return data_dir / "aryl_amination.csv"
+        return data_dir / "aryl_amination_string.csv"
     raise ValueError(f"Unsupported dataset: {dataset_name}")
 
 

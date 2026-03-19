@@ -117,10 +117,10 @@ def main() -> None:
                     "model": model,
                     "timestep": t + 1,
                     "n_runs": int(best_values.size),
-                    "mean_fitness": best_mean,
-                    "sem_fitness": best_sem,
-                    "mean_regret": regret_mean,
-                    "sem_regret": regret_sem,
+                    "best_fitness_mean": best_mean,
+                    "best_fitness_sem": best_sem,
+                    "reget_mean": regret_mean,
+                    "reget_sem": regret_sem,
                     "recall2pc_mean": recall2_mean,
                     "recall2pc_sem": recall2_sem,
                     "recall05pc_mean": recall05_mean,
@@ -129,8 +129,8 @@ def main() -> None:
                     "precision2pc_sem": precision2_sem,
                     "precision05pc_mean": precision05_mean,
                     "precision05pc_sem": precision05_sem,
-                    "mean_human_likeness": hl_mean,
-                    "sem_human_likeness": hl_sem,
+                    "human_likenesss_mean": hl_mean,
+                    "human_likeness_sem": hl_sem,
                 }
             )
 

@@ -51,6 +51,12 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument("--no-strict-search-space", action="store_false", dest="strict_search_space", help="Allow out-of-space candidates.")
     parser.add_argument("--candidate-multiplier", type=int, default=2, help="How many extra candidates to request from the model.")
     parser.add_argument(
+        "--max-retries",
+        type=int,
+        default=5,
+        help="Maximum LLM retries per cycle when not enough valid candidates are parsed.",
+    )
+    parser.add_argument(
         "--parallel-workers",
         type=int,
         default=4,
@@ -93,6 +99,7 @@ def _run_single(
         prompt_file=prompt_file,
         data_dir=data_dir,
         llm=llm_cfg,
+        max_retries=args.max_retries,
         verbose=args.verbose,
     )
     cfg.validate()
@@ -181,4 +188,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main() 

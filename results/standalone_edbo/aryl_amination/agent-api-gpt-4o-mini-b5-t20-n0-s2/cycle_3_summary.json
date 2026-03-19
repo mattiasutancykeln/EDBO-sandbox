@@ -1,0 +1,16 @@
+{
+  "cycle": 3,
+  "n_selected_this_cycle": 5,
+  "selected_values": [
+    "1-iodo-4-methoxybenzene,5-(2,6-difluorophenyl)isoxazole,P2Et,Pd0-t-Bu-BrettPhos",
+    "2-bromopyridine,3-methylisoxazole,MTBD,Pd0-X-Phos",
+    "3-bromopyridine,5-phenylisoxazole,BTMG,Pd0-Ad-BrettPhos",
+    "1-chloro-4-methoxybenzene,5-methylisoxazole,MTBD,Pd0-t-Bu-X-Phos",
+    "1-iodo-4-(trifluoromethyl)benzene,3-methylisoxazole,P2Et,Pd0-X-Phos"
+  ],
+  "cycle_mean_fitness": 0.32809944110594413,
+  "cycle_max_fitness": 0.6527850160785016,
+  "overall_mean_fitness": 0.36479065181573184,
+  "overall_max_fitness": 0.8058282716828272,
+  "raw_model_response": "Here are 5 proposed reactions that are valid candidates within the specified search space, prioritizing those likely to yield high information gain:\n\n<selection>1-iodo-4-methoxybenzene,5-(2,6-difluorophenyl)isoxazole,P2Et,Pd0-t-Bu-BrettPhos</selection>  \n<selection>2-bromopyridine,3-methylisoxazole,MTBD,Pd0-X-Phos</selection>  \n<selection>3-bromopyridine,5-phenylisoxazole,BTMG,Pd0-Ad-BrettPhos</selection>  \n<selection>1-chloro-4-methoxybenzene,5-methylisoxazole,MTBD,Pd0-t-Bu-X-Phos</selection>  \n<selection>1-iodo-4-(trifluoromethyl)benzene,3-methylisoxazole,P2Et,Pd0-X-Phos</selection>  \n\nThese candidates should provide a good variety of conditions to explore further in your optimization campaign."
+}

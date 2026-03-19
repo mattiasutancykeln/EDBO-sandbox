@@ -29,6 +29,33 @@ uv sync --extra local
 - Tabulate run metrics (fitness, regret, recall/precision, human-likeness):
   - `uv run python analysis/tabulate_results.py ...`
 
+### Minimal run -> tabulate -> plot flow
+
+```bash
+# 1) Run benchmark(s)
+uv run python execute_standalone.py \
+  --datasets direct_arylation aryl_amination \
+  --mode agent \
+  --llm-backend api \
+  --model gpt-4o-mini \
+  --data-dir data \
+  --output-dir results/standalone_edbo
+
+# 2) Tabulate metrics across run folders (this creates the CSV used by plotting)
+uv run python analysis/tabulate_results.py \
+  --results-dir results/standalone_edbo \
+  --data-dir data \
+  --output analysis/all_results_edbo.csv
+
+# 3) (Optional) Compute run-count convergence curves
+uv run python analysis/compute_convergence.py \
+  --results-dir results/standalone_edbo \
+  --data-dir data \
+  --output-path analysis/convergence_edbo.csv
+```
+
+Then open `analysis/visualization.ipynb` and load `analysis/all_results_edbo.csv`.
+
 ## Repo layout
 
 - `execute_standalone.py` - main benchmark entrypoint
