@@ -10,6 +10,7 @@ import os
 import numpy as np
 import pandas as pd
 from collections import defaultdict
+from typing import List, Optional, Union
 from sklearn.tree import DecisionTreeClassifier, export_text
 from sklearn.preprocessing import LabelEncoder
 import matplotlib
@@ -186,6 +187,163 @@ def train_trees(participants, verbose=True):
         ).fit(X_all, y_all[d])
 
     return trees, le, lvl, summary
+
+
+def fit_production_trees(participants):
+    """
+    Train per-dimension trees on **all** participants (no hold-out, no plots).
+    Use with :func:`score_trajectory` for agent / LLM trajectories.
+    """
+    lvl = gather_levels(participants)
+    le = {}
+    for d in DIMS:
+        le[d] = LabelEncoder().fit(sorted(lvl[d], key=str))
+    X_all, y_all = _extract_dataset(participants, le)
+    trees = {}
+    for d in DIMS:
+        trees[d] = DecisionTreeClassifier(
+            max_depth=4,
+            min_samples_leaf=10,
+            class_weight="balanced",
+            random_state=42,
+        ).fit(X_all, y_all[d])
+    return trees, le, lvl
+
+
+def load_direct_arylation_human_scorer(game_csv_path):
+    """``(trees, le, lvl)`` for human-likeness scoring on direct-arylation index trajectories."""
+    parts = load_game_data(str(game_csv_path))
+    return fit_production_trees(parts)
+
+
+def pooled_game_human_likeness_curve(
+    game_summary_csv: Union[str, os.PathLike],
+    *,
+    max_timestep: Optional[int] = None,
+) -> pd.DataFrame:
+    """
+    Mean ± SEM of human-likeness scores **across game participants** at each trajectory index.
+
+    Uses the same trees as production scoring: ``fit_production_trees`` on **all** rows in
+    ``game_summary_csv`` (same as LLM scoring — participants are in the training set, so this
+    is an in-sample reference, not an independent human baseline).
+
+    Returns columns: ``timestep`` (1-based, aligned with tabulated CSV), ``human_likeness_mean``,
+    ``human_likeness_sem``, ``n_participants`` (count with finite score at that step).
+    """
+    path = str(game_summary_csv)
+    participants = load_game_data(path)
+    if not participants:
+        return pd.DataFrame(
+            columns=["timestep", "human_likeness_mean", "human_likeness_sem", "n_participants"]
+        )
+    trees, le, lvl = fit_production_trees(participants)
+    per_scores: List[np.ndarray] = []
+    for p in participants:
+        traj = p["traj"]
+        if not traj:
+            continue
+        per_scores.append(score_trajectory(traj, trees, le, lvl))
+    if not per_scores:
+        return pd.DataFrame(
+            columns=["timestep", "human_likeness_mean", "human_likeness_sem", "n_participants"]
+        )
+    max_idx = max(len(s) for s in per_scores)
+    upper = max_idx if max_timestep is None else min(max_idx, int(max_timestep))
+    rows = []
+    for t_idx in range(upper):
+        vals = [
+            float(s[t_idx])
+            for s in per_scores
+            if t_idx < len(s) and np.isfinite(s[t_idx])
+        ]
+        arr = np.array(vals, dtype=float)
+        if arr.size == 0:
+            m, sem, n = float("nan"), float("nan"), 0
+        else:
+            m = float(np.mean(arr))
+            sem = float(np.std(arr, ddof=1) / np.sqrt(arr.size)) if arr.size > 1 else 0.0
+            n = int(arr.size)
+        rows.append(
+            {
+                "timestep": t_idx + 1,
+                "human_likeness_mean": m,
+                "human_likeness_sem": sem,
+                "n_participants": n,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def _fitness_for_game_step(step: dict, condition_df: pd.DataFrame, fitness_col: str = "fitness") -> float:
+    """Map one game step to grid fitness; fall back to recorded yield if no row matches."""
+    conc = float(step["conc"])
+    cdf = condition_df
+    sel = (
+        (cdf["Temp_C"].astype(int) == int(step["temp"]))
+        & (np.isclose(cdf["Concentration"].to_numpy(dtype=float), conc, rtol=0.0, atol=1e-5))
+        & (cdf["Solvent"].astype(str) == str(step["solvent"]))
+        & (cdf["Ligand"].astype(str) == str(step["ligand"]))
+        & (cdf["Base"].astype(str) == str(step["base"]))
+    )
+    hit = cdf.loc[sel]
+    if hit.empty:
+        return float(step["y"])
+    return float(hit.iloc[0][fitness_col])
+
+
+def pooled_game_best_fitness_curve(
+    game_summary_csv: Union[str, os.PathLike],
+    condition_df: pd.DataFrame,
+    *,
+    fitness_col: str = "fitness",
+    max_timestep: Optional[int] = None,
+) -> pd.DataFrame:
+    """
+    Pooled **best-so-far fitness** (same units as ``condition_df[fitness_col]``) across game participants.
+
+    For each participant, each trajectory step updates cumulative max fitness using
+    :func:`_fitness_for_game_step` (grid match, else game yield). Timesteps are
+    1-based to align with tabulated BO CSVs.
+    """
+    parts = load_game_data(str(game_summary_csv))
+    per_best: List[np.ndarray] = []
+    for p in parts:
+        traj = p["traj"]
+        if not traj:
+            continue
+        running = -np.inf
+        out = []
+        for step in traj:
+            fv = _fitness_for_game_step(step, condition_df, fitness_col)
+            running = max(running, fv)
+            out.append(running)
+        per_best.append(np.array(out, dtype=float))
+    if not per_best:
+        return pd.DataFrame(
+            columns=["timestep", "best_fitness_mean", "best_fitness_sem", "n_participants"]
+        )
+    max_len = max(len(x) for x in per_best)
+    upper = max_len if max_timestep is None else min(max_len, int(max_timestep))
+    rows = []
+    for t_idx in range(upper):
+        vals = [float(x[t_idx]) for x in per_best if t_idx < len(x)]
+        arr = np.array(vals, dtype=float)
+        if arr.size == 0:
+            m, sem, n = float("nan"), float("nan"), 0
+        else:
+            m = float(np.mean(arr))
+            sem = float(np.std(arr, ddof=1) / np.sqrt(arr.size)) if arr.size > 1 else 0.0
+            n = int(arr.size)
+        rows.append(
+            {
+                "timestep": t_idx + 1,
+                "best_fitness_mean": m,
+                "best_fitness_sem": sem,
+                "n_participants": n,
+            }
+        )
+    return pd.DataFrame(rows)
 
 
 def score_trajectory(traj, trees, le, lvl):

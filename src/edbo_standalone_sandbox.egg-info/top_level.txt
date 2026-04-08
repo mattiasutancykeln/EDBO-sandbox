@@ -4,4 +4,3 @@ config
 data
 io
 llm
-prompts

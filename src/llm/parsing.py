@@ -4,7 +4,12 @@ import re
 from typing import Iterable, List, Sequence
 
 
-SELECTION_BLOCK_RE = re.compile(r"<selection[^>]*>(.*?)</selection>", re.IGNORECASE | re.DOTALL)
+# Matches both:
+# - <selection>...</selection>
+# - <selection1>...</selection1> (and similar numeric/variant suffixes)
+SELECTION_BLOCK_RE = re.compile(
+    r"<selection[^>]*>(.*?)</selection[^>]*>", re.IGNORECASE | re.DOTALL
+)
 ANGLE_BLOCK_RE = re.compile(r"<([^<>]+)>", re.DOTALL)
 
 
@@ -35,11 +40,36 @@ def _extract_values_from_labeled_tokens(tokens: List[str]) -> List[str]:
         if ":" in part:
             left, right = part.split(":", 1)
             # If left side looks like a short label, keep only right side.
-            if re.fullmatch(r"[A-Za-z0-9_\-\s]{1,40}", left.strip()):
+            if re.fullmatch(r"[A-Za-z0-9_\-\.\s]{1,40}", left.strip()):
                 part = right.strip()
         elif "=" in part:
             left, right = part.split("=", 1)
-            if re.fullmatch(r"[A-Za-z0-9_\-\s]{1,40}", left.strip()):
+            left_str = left.strip()
+            left_norm = left_str.lower()
+            # Only split on '=' when the LHS looks like an actual label (e.g. "1.base")
+            # rather than a component value that may itself contain '=' (e.g. SMILES).
+            looks_like_label = (
+                re.fullmatch(r"[A-Za-z0-9_\-\.\s]{1,40}", left_str) is not None
+                and (
+                    "." in left_norm
+                    or re.match(r"^\d", left_norm) is not None
+                    or any(
+                        kw in left_norm
+                        for kw in (
+                            "base",
+                            "ligand",
+                            "solvent",
+                            "temperature",
+                            "concentration",
+                            "aryl_halide",
+                            "aryl",
+                            "additive",
+                            "halide",
+                        )
+                    )
+                )
+            )
+            if looks_like_label:
                 part = right.strip()
         part = _strip_list_prefix(part)
         if part:

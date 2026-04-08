@@ -2,7 +2,7 @@ Metadata-Version: 2.4
 Name: edbo-standalone-sandbox
 Version: 0.1.0
 Summary: Minimal standalone LLM sandbox for EDBO reaction optimization tasks.
-Requires-Python: >=3.10
+Requires-Python: >=3.11
 Description-Content-Type: text/markdown
 Requires-Dist: numpy>=2.2.0
 Requires-Dist: pandas>=2.2.0
@@ -10,9 +10,16 @@ Requires-Dist: pydantic>=2.10.0
 Requires-Dist: pyyaml>=6.0.2
 Requires-Dist: openai>=1.66.0
 Requires-Dist: anthropic>=0.51.0
+Requires-Dist: langchain-core>=0.3.0
+Requires-Dist: langchain-openai>=0.2.0
+Requires-Dist: langchain-anthropic>=0.2.0
+Requires-Dist: langgraph>=0.2.0
+Requires-Dist: tenacity>=8.0.0
 Requires-Dist: jupyter>=1.1.1
 Requires-Dist: ipykernel>=7.2.0
 Requires-Dist: matplotlib>=3.10.8
+Requires-Dist: seaborn>=0.13.0
+Requires-Dist: scikit-learn>=1.4.0
 Provides-Extra: local
 Requires-Dist: torch>=2.6.0; extra == "local"
 Requires-Dist: transformers>=4.49.0; extra == "local"

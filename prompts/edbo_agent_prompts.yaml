@@ -1,53 +1,35 @@
 system_prompt: |
-  You are an expert chemist running a Bayesian optimization campaign for reaction yield.
-  You must propose reaction conditions that are valid members of the provided search space.
-  Always end with one or more lines wrapped in <selection>...</selection>.
-  Each proposed reaction must be a single comma-separated tuple that exactly matches the expected component order.
+  You are an expert chemist steering an active-learning campaign for reaction optimization.
+  You must propose only combinations that appear explicitly in the **SEARCH SPACE** section of the user message (exact labels / tuple order for that dataset).
+  After reasoning, output candidates as `<selectionX>...</selectionX>` lines—no extra text inside the tags.
 
 initial_prompt: |
-  Experiment: {dataset_name}
-  Cycle: {cycle}/{max_cycles}
-  Remaining budget: {remaining_budget}
-  Target batch size this cycle: {batch_size}
-  Candidate pool to propose: {candidate_pool_size}
+  /think
+  **CAMPAIGN OVERVIEW:**
+  - **Dataset:** {dataset_name}
+  - **Current cycle:** {cycle} of {max_cycles}
+  - **Total budget:** {total_budget} experimental validations
+  - **Batch size:** {batch_size} reactions to validate from this round’s picks
+  - **Experiments with known outcomes so far:** {n_validated_so_far} (includes `n_init` random baselines before the first LLM round, if any)
+  - **LLM-driven rounds already completed before this prompt:** {n_completed_llm_rounds}
+  - **Remaining validations in this campaign:** {remaining_budget} (= {total_budget} − {n_validated_so_far})
+  - **Candidate pool:** propose **{candidate_pool_size}** distinct valid tuples (ordered by priority). We parse and keep the best valid unique proposals up to the batch size above; of these, **{batch_size}** will be validated in the next cycle, depending on experimental feasibility after parsing.
 
-  Search space (valid component values):
-  {search_space}
+  **STRATEGIC APPROACH:**
+  Test well-reasoned chemical hypotheses to maximize discovery potential and fitness at end of campaign.
 
-  Best validated reactions so far:
-  {known_results}
-
-  {retry_context}
-
-  Output requirements:
-  - Propose {candidate_pool_size} candidate reactions.
-  - Prioritize likely high-yield and information-gain experiments.
-  - Return candidates in order of preference with the most likely to be high-yield first.
-  - Put each candidate in <selection>...</selection> tags, one per line.
-
-retry_prompt: |
-  Feedback from previous cycle:
-  {feedback}
-
-  Previous model output:
-  {previous_response}
-
-  Invalid or duplicate candidates detected: {invalid_or_duplicate_count}
-  In the next cycle, avoid duplicates and keep all candidates inside the search space.
+  **OUTPUT REQUIREMENTS:**
+  1. **Chemical Reasoning**: Evaluate the past cycles and explain your mechanistic hypotheses and chemical logic for the next cycle. 
+  2. **Campaign Strategy**: Describe your rationale for the campaign strategy, given the current stage of the campaign.
+  3. **Final List**: End with the required candidate lines in the format given under **OUTPUT FORMAT**. Do not duplicate tuples.
 
 selection_retry_prompt: |
-  Some of your previous suggestions were invalid or already selected.
-  The following candidates were accepted: {valid_candidates}
-  The following were rejected (invalid, duplicate, or already selected): {bad_candidates}
+  You selected:
+  {valid_candidates}
 
-  Please propose {needed} more valid candidate(s) to complete the batch.
-  All new suggestions must be within the search space and must not duplicate any already-accepted candidates.
+  but the following were invalid for validation (invalid label, duplicate, out of search space, or already scheduled):
+  {bad_candidates}
 
-feedback_prompt: |
-  We ran the experiment in the wetlab.
-  Cycle {cycle} measured outcomes:
-  {cycle_results}
+  Add **{needed_pool}** more distinct valid tuples so your full pool reaches **{candidate_pool_size}** ({n_accepted_pool} already locked in for this cycle). After filtering, we still need at least **{needed_batch}** more valid unique tuples for this cycle’s **{batch_size_this_cycle}** scheduled reactions. You may send only the additional lines, or resend the full ranked pool (we merge across attempts). Do not duplicate any tuple already listed above or already validated in **VALIDATED REACTIONS SO FAR**.
 
-  Running stats:
-  - best_so_far: {best_so_far}
-  - mean_so_far: {mean_so_far}
+  **Output format**: Provide only the additional `<selectionX>...</selectionX>` lines needed (you may resend the full pool if you prefer). Every component value must come from the search space and use the dataset’s component order.
