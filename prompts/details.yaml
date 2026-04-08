@@ -1,0 +1,203 @@
+direct_arylation_task_information: |
+  Objective: maximize the reported reaction fitness (yield proxy) by choosing ligand, base, solvent, temperature, and concentration tuples from the tabulated search space. 
+
+direct_arylation_background: |
+  Pd-catalyzed C–N coupling between a bromofluoroarene and a heteroaryl (pyrazole-type) partner. Outcome is sensitive to ligand, base, solvent, temperature, and concentration. Exact allowable reagent names and numeric settings are listed only in **SEARCH SPACE** below.
+
+direct_arylation_output_format: |
+  
+  <batch>
+  <selection1>base = XXX,ligand = XXX,solvent = XXX,temperature = XXX,concentration = XXX</selection1>
+  <selection2>base = XXX,ligand = XXX,solvent = XXX,temperature = XXX,concentration = XXX</selection2>
+  <selection...>base = XXX,ligand = XXX,solvent = XXX,temperature = XXX,concentration = XXX</selection...>
+  <selectionN>base = XXX,ligand = XXX,solvent = XXX,temperature = XXX,concentration = XXX</selectionN>
+  </batch>
+
+direct_arylation_search_space: |
+  
+  List of base molecules and their properties: 
+  Base,Base_SMILES,
+  KOAc,O=C([O-])C.[K+],
+  KOPiv,O=C([O-])C(C)(C)C.[K+],
+  CsOAc,O=C([O-])C.[Cs+],
+  CsOPiv,O=C([O-])C(C)(C)C.[Cs+],
+  
+  List of ligand molecules and their properties:
+  ligand name,Structural Class,Distinguishing Features (if applicable)
+  BrettPhos,Biaryl dialkylphosphine,"Buchwald-type biaryl with two methoxy groups on lower ring, dicyclohexylphosphino, very bulky"
+  PPhtBu2,Mixed aryl/alkyl phosphine,"One phenyl and two tert-butyls on P, very electron-rich and sterically demanding"
+  tBPh-CPhos,Aminobiaryl phosphine,"Biaryl backbone with NMe2 coordination site, mixed t-Bu/Ph on P"
+  PCy3 HBF4,Trialkylphosphine salt,"Three cyclohexyls on P, strong σ-donor, protonated HBF4 salt"
+  PPh3,Triarylphosphine,"Three phenyls, moderate bulk, weaker σ-donor than alkylphosphines"
+  X-Phos,Biaryl dialkylphosphine,"Buchwald-type biaryl with 2,4,6-triisopropylphenyl, dicyclohexylphosphino, very bulky"
+  P(fur)3,Triheteroarylphosphine,"Three 2-furyl groups, more π-accepting than PPh3, smaller cone angle"
+  PPh2Me,Mixed aryl/alkyl phosphine,"Two phenyls and one methyl on P, moderate bulk"
+  GorlosPhos HBF4,Biaryl dialkylphosphine salt,"Buchwald-type biaryl with two isopropoxy groups on lower ring, dicyclohexylphosphino, protonated HBF4 salt"
+  JackiePhos,Fluorinated biaryl phosphine,"Buchwald-type biaryl with 3,5-bis(CF3)phenyl groups, electron-withdrawing biaryl with bulky alkyl on P"
+  CgMe-PPh,Phosphacyclic cage ligand,"Rigid adamantane-type cage with three backbone oxygens and one phenyl on P, compact and conformationally locked, π-accepting"
+  PPhMe2,Mixed aryl/alkyl phosphine,"One phenyl and two methyls on P, small cone angle, least sterically demanding"
+  
+  List of solvent molecules and their properties: 
+  Solvent,Solvent_SMILES
+  BuOAc,CCCCOC(C)=O
+  p-Xylene,CC1=CC=C(C)C=C1
+  BuCN,CCCC#N
+  DMAc,CC(N(C)C)=O
+  
+  
+  List of temperatures:
+  T(C)
+  90
+  105
+  120
+  
+  
+  List of concentrations:
+  C(M)
+  0.057
+  0.100
+  0.153
+
+# --- Buchwald–Hartwig aryl-amination subsets 2(a)–2(e): shared tables + per-letter halide block ---
+# Resolved to flat keys by ``load_resolved_edbo_details`` in ``src/data/scramble_prompt.py``.
+
+aryl_amination_shared_output_format: |
+  Each candidate is one reaction tuple with **four** fields in this **exact order**: (1) aryl halide, (2) additive, (3) base, (4) ligand. Use **only** labels that appear verbatim in **SEARCH SPACE** (exactly **three** allowed aryl halides are listed there—chloro, bromo, and iodo of this scaffold).
+
+  Wrap the ranked list in `<batch>...</batch>`. Inside, emit one `<selectionk>...</selectionk>` block per proposed tuple (k = 1, 2, …). Prefer labeled fields so parsing is unambiguous:
+
+  <batch>
+  <selection1>aryl_halide = XXX, additive = XXX, base = XXX, ligand = XXX</selection1>
+  <selection2>aryl_halide = XXX, additive = XXX, base = XXX, ligand = XXX</selection2>
+  <selectionN>aryl_halide = XXX, additive = XXX, base = XXX, ligand = XXX</selectionN>
+  </batch>
+
+  Do not duplicate tuples.
+
+aryl_amination_common_search_space_suffix: |
+
+  List of base molecules:
+  Name,Class,Basicity (qual.),Distinguishing Features
+  P2Et,Non-nucleophilic superbase,Very strong (pKaH ~ 25–30 in MeCN),Multiple P=N centers; highly hindered; minimal nucleophilicity
+  BTMG,"Strong, non-nucleophilic base",Strong (pKaH ~ 13–15 in MeCN),Bulky; low nucleophilicity; good solubility
+  MTBD,"Strong, non-nucleophilic bicyclic guanidine","Strong (pKaH ~ 25 in MeCN, approx)","Compact, highly basic; low nucleophilicity"
+
+
+  List of ligand molecules:
+  Name,Class,Distinguishing Features
+  XPhos,"Biaryl phosphine (PCy2)",No methoxy; tri-iPr on top ring; PCy2 on P
+  tBuXPhos,"Biaryl phosphine (P(tBu)2)",No methoxy; tri-iPr backbone; P(tBu)2
+  tBuBrettPhos,"Biaryl phosphine (P(tBu)2, BrettPhos-type)",Two methoxy on lower ring
+  AdBrettPhos,"Biaryl phosphine (diadamantyl, BrettPhos-type)",Two methoxy on lower ring; di-adamantyl on P
+
+  List of additive molecules:
+  Name,SMILES
+  Benzoxazole1,o1nccc1c2ccccc2
+  Benzoxazole2,o1cc2ccccc2n1
+  Benzoxazole3,o1cc(cn1)c2ccccc2
+  Benzoxazole4,o1ccc(n1)c2ccccc2
+  Benzoxazole5,o1ncc2ccccc12
+  Bisbenzylamino fused heteroaryl1,C(N(Cc1ccccc1)c2ccon2)c3ccccc3
+  Bisbenzylamino fused heteroaryl2,C(N(Cc1ccccc1)c2oncc2)c3ccccc3
+  Difluorophenyl–isoxazole biaryl,Fc1cccc(F)c1c2oncc2
+  Methyl-substituted isoxazole1,Cc1ccon1
+  Methyl-substituted isoxazole2,Cc1oncc1
+  Methyl-substituted isoxazole3,Cc1onc(C)c1
+  Methyl-substituted isoxazole4,Cc1cc(on1)c2ccccc2
+  Methyl-substituted isoxazole5,Cc1onc(c1)n2cccc2
+  Alkyl isoxazole carboxylate1,CCOC(=O)c1onc(C)c1
+  Alkyl isoxazole carboxylate2,CCOC(=O)c1cc(C)on1
+  Alkyl isoxazole carboxylate3,COC(=O)c1oncc1
+  Alkyl isoxazole carboxylate4,CCOC(=O)c1ccon1
+  Alkyl isoxazole carboxylate5,CCOC(=O)c1cnoc1C
+  Alkyl isoxazole carboxylate6,CCOC(=O)c1conc1
+  Alkyl isoxazole carboxylate7,CCOC(=O)c1onc(OC)c1
+  Alkyl isoxazole carboxylate8,COC(=O)c1cc(on1)c2occc2
+  Alkyl isoxazole carboxylate9,COC(=O)c1cc(on1)c2sccc2
+
+  Key features of each additive Class:
+  Class,Key Features
+  Benzoxazole,weakly basic
+  Bisbenzylamino fused heteroaryl,Multiple basic sites; increases polarity
+  Difluorophenyl–isoxazole biaryl,F substituents withdraw; rigid π system
+  Methyl-substituted isoxazole,Weakly basic; small HBA/HBD; EDG from Me increases lipophilicity
+  Alkyl isoxazole carboxylate,EWG ester increases polarity; weak donor; can HBA via N/O
+
+aryl_amination_subsets:
+  a:
+    task_information: |
+      Objective: maximize yield for this reaction. Propose tuples (aryl halide, additive, base, ligand) using **only** names and ordering allowed in **SEARCH SPACE** and **OUTPUT FORMAT**.
+    background: |
+      This reaction uses **para-trifluoromethyl phenyl** halides as the aryl electrophile. **Only** the three halide names in SEARCH SPACE are valid aryl components.
+    halide_search_space: |
+      Halogens for oxidative addition; strongly electron-withdrawing CF₃ at para deactivates the ring toward OA relative to donor-substituted analogs.
+
+      ### para-CF₃ phenyl:
+      Name,SMILES
+      1-chloro-4-(trifluoromethyl)benzene,FC(F)(F)c1ccc(Cl)cc1
+      1-bromo-4-(trifluoromethyl)benzene,FC(F)(F)c1ccc(Br)cc1
+      1-iodo-4-(trifluoromethyl)benzene,FC(F)(F)c1ccc(I)cc1
+  b:
+    task_information: |
+      Objective: maximize yield for this reaction. Propose tuples (aryl halide, additive, base, ligand) using **only** names and ordering allowed in **SEARCH SPACE** and **OUTPUT FORMAT**. 
+    background: |
+      This reaction uses **para-methoxy phenyl** halides as the aryl electrophile. **Only the three halide names in SEARCH SPACE are valid aryl components
+    output_format: |
+      Each candidate is one reaction tuple with **four** fields in this **exact order**: (1) aryl halide, (2) additive, (3) base, (4) ligand. Use **only** labels that appear verbatim in **SEARCH SPACE** (the three allowed aryl halides are the para-methoxy chloro/bromo/iodo names listed there).
+
+      Wrap the ranked list in `<batch>...</batch>`. Inside, emit one `<selectionk>...</selectionk>` block per proposed tuple (k = 1, 2, …). Prefer labeled fields so parsing is unambiguous:
+
+      <batch>
+      <selection1>aryl_halide = XXX, additive = XXX, base = XXX, ligand = XXX</selection1>
+      <selection2>aryl_halide = XXX, additive = XXX, base = XXX, ligand = XXX</selection2>
+      <selectionN>aryl_halide = XXX, additive = XXX, base = XXX, ligand = XXX</selectionN>
+      </batch>
+
+      Do not duplicate tuples.
+    halide_search_space: |
+      Halogens for oxidative addition; OMe is an EDG on the aryl ring.
+
+      ### para-OMe phenyl:
+      Name,SMILES
+      1-chloro-4-methoxybenzene,COc1ccc(Cl)cc1
+      1-bromo-4-methoxybenzene,COc1ccc(Br)cc1
+      1-iodo-4-methoxybenzene,COc1ccc(I)cc1
+  c:
+    task_information: |
+      Objective: maximize yield for this reaction. Propose tuples (aryl halide, additive, base, ligand) using **only** names and ordering allowed in **SEARCH SPACE** and **OUTPUT FORMAT**.
+    background: |
+      This task fixes the aryl electrophile to **para-ethyl phenyl** halides only. Nucleophile and batch conditions match the broader aryl-amination study. **Only** the three halide names in SEARCH SPACE are valid aryl components.
+    halide_search_space: |
+      Halogens for oxidative addition; para-ethyl is a modest electron-donating substituent.
+
+      ### para-Et phenyl:
+      Name,SMILES
+      1-chloro-4-ethylbenzene,CCc1ccc(Cl)cc1
+      1-bromo-4-ethylbenzene,CCc1ccc(Br)cc1
+      1-iodo-4-ethylbenzene,CCc1ccc(I)cc1
+  d:
+    task_information: |
+      Objective: maximize yield for this reaction. Propose tuples (aryl halide, additive, base, ligand) using **only** names and ordering allowed in **SEARCH SPACE** and **OUTPUT FORMAT**.
+    background: |
+      This reaction uses **three halopyridines** as the aryl electrophile. **Only** the three halide names in SEARCH SPACE are valid aryl components.
+    halide_search_space: |
+      Halogens on a pyridine core; this subset is the **3-halopyridine** regioisomer family (distinct from 2(e)).
+
+      ### 3-Halopyridines (reaction 2(d)):
+      Name,SMILES
+      3-chloropyridine,Clc1ccccn1
+      3-bromopyridine,Brc1ccccn1
+      3-iodopyridine,Ic1ccccn1
+  e:
+    task_information: |
+      Objective: maximize yield for this reaction. Propose tuples (aryl halide, additive, base, ligand) using **only** names and ordering allowed in **SEARCH SPACE** and **OUTPUT FORMAT**.
+    background: |
+      This reaction uses **three halopyridines** as the aryl electrophile. **Only** the three halide names in SEARCH SPACE are valid aryl components.
+    halide_search_space: |
+      Halogens on a pyridine core; this subset is the **2-halopyridine** regioisomer family (distinct from 2(d)).
+
+      ### 2-Halopyridines (reaction 2(e)):
+      Name,SMILES
+      2-chloropyridine,Clc1cccnc1
+      2-bromopyridine,Brc1cccnc1
+      2-iodopyridine,Ic1cccnc1

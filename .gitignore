@@ -1,0 +1,44 @@
+# Run outputs (campaign JSON, indices, traces)
+results/
+
+# Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+.env/
+
+# Packaging / install metadata
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Env / secrets (API keys)
+.env
+.env.local
+*.pem
+
+# Logs / local scratch
+*.log
+scratch/
